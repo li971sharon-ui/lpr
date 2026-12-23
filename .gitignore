@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+
+.jobs/
+.bench/
+.alphabet/
+
+deploy/.env
+deploy/accounts
+*.zip
+deploy/*.secret
+deploy/directory.json
+deploy/*.crt
+
+# Private inputs and generated data
+/Private-Review/
+/outputs/
+/Benchmarks/
+.DS_Store
+*.key
+*.pem
+.env
+.env.*
+*.pfx
+*.p12
+*.secret
+# Offline binaries and benchmark media live in private GitHub Releases.
+/Platewise-*.exe*
+/Platewise-*.tar*
+/Platewise-Release/**/*.exe
+/Platewise-Release/**/*.tar
+/Platewise-Release/**/*.tar.gz
+!/Platewise-Release/08-OpenShift/platewise-gitops.zip

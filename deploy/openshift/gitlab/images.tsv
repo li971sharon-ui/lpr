@@ -1,0 +1,3 @@
+app	docker.io/library/platewise-offline:2.2.6-ha	sha256:81a70732238f049045d963da169d237efcf6b062920c30be31db2bd548a19847
+gateway	docker.io/library/caddy:2-alpine	sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424
+identity	quay.io/oauth2-proxy/oauth2-proxy:v7.15.6	sha256:01da265f8e371e6d3043b97829e171f3e4d53f9dc3817be15fb4fc29c92fe2a6

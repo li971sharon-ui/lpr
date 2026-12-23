@@ -1,0 +1,29 @@
+test_audit_integrity (test_safety.Safety.test_audit_integrity) ... Unlock Platewise with the private code in /tmp/tmp_18g7h9_/access-code.txt
+ok
+test_cleanup_retry (test_safety.Safety.test_cleanup_retry) ... Unlock Platewise with the private code in /tmp/tmpfi2tiumn/access-code.txt
+Cleanup pending .trash-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ok
+test_decision_and_correction (test_safety.Safety.test_decision_and_correction) ... Unlock Platewise with the private code in /tmp/tmp_6vwaa6u/access-code.txt
+ok
+test_expiry_restart (test_safety.Safety.test_expiry_restart) ... Unlock Platewise with the private code in /tmp/tmp0yjbcxfl/access-code.txt
+Unlock Platewise with the private code in /tmp/tmp0yjbcxfl/access-code.txt
+ok
+test_local_auth (test_safety.Safety.test_local_auth) ... Unlock Platewise with the private code in /tmp/tmpj4wyohpj/access-code.txt
+ok
+test_pending_delete_restart (test_safety.Safety.test_pending_delete_restart) ... Unlock Platewise with the private code in /tmp/tmpc0yewbua/access-code.txt
+ok
+test_retention_plan (test_safety.Safety.test_retention_plan) ... Unlock Platewise with the private code in /tmp/tmpyjq1qs2c/access-code.txt
+ok
+test_controls (test_cluster.Shared.test_controls) ... ok
+test_parallel_recovery (test_cluster.Shared.test_parallel_recovery) ... Traceback (most recent call last):
+  File "/app/decode_video.py", line 56, in <module>
+    sys.stdout.buffer.write(np.ascontiguousarray(image).data)
+BrokenPipeError: [Errno 32] Broken pipe
+ok
+test_web_replicas (test_cluster.Shared.test_web_replicas) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 34.893s
+
+OK
+Parallel video processing, forced worker loss, 72/72 frames verified

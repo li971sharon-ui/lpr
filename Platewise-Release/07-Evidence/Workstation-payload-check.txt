@@ -1,0 +1,15 @@
+Longest relative filename 124
+2744 payload files verified, removal entries accounted for
+Manifest verified {'level': 'asInvoker', 'uiAccess': 'false'}
+Manifest verified {'level': 'asInvoker', 'uiAccess': 'false'}
+109 x64 binaries checked, 925 runtime imports resolved
+Verified both Windows builds
+Platewise-User-Setup-v2.2.6-x64.exe (2, 2, 6, 0)
+Platewise User Edition
+Platewise-Setup-v2.2.6-x64.exe (2, 2, 6, 0)
+Platewise Offline
+.bench/review/pkg/admin/Uninstall.exe (2, 2, 6, 0)
+Platewise Offline
+.bench/review/pkg/user/Uninstall.exe (2, 2, 6, 0)
+Platewise User Edition
+Platewise-Linux-User-v2.2.6-x64.tar verified 2.2.6

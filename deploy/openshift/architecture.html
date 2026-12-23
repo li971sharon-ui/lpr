@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platewise | OpenShift architecture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#102b3b;font:16px/1.4 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:34px}h1{letter-spacing:-.04em;font-size:clamp(26px,4vw,42px);margin:.1em 0}b{display:block;font-size:18px}small{font-weight:700;letter-spacing:.1em;color:#097266}p{margin:5px 0 18px}section{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}article{background:white;padding:16px;border:1px solid #ccdade;border-radius:10px}i{align-self:center;font:22px system-ui;color:#097266;text-align:center}aside{padding:20px;background:#10364b;border-radius:18px;margin:12px 0}aside small{display:block;color:#96eadc;margin-bottom:12px}aside i{color:#96eadc}aside p{color:white;margin:14px 0 0}.line{text-align:center;margin:8px;font-weight:bold;color:#137369}.stores{grid-template-columns:repeat(3,1fr)}footer{margin-top:18px;padding:15px 0;border-top:1px solid #ccdade}a{color:#06645a}@media(max-width:720px){section,.stores{grid-template-columns:1fr}i{transform:rotate(90deg)}main{padding:15px}}@media print{body{font-size:12px;print-color-adjust:exact}main{padding:0}article{padding:10px}}
+</style>
+<main>
+<small>PLATEWISE &nbsp; / &nbsp; HIGH AVAILABILITY &nbsp; / &nbsp; 2.2.6</small>
+<h1>From offline images to OpenShift</h1>
+<p>Three OCI images and one private configuration repository. The platform team approves each sync.</p>
+<section>
+<article><b>1 · Jenkins</b>Verifies the offline archive, pushes to JFrog and produces images.yaml.</article><i>→</i>
+<article><b>2 · JFrog</b>Stores app, gateway and identity images by digest. Nodes pull from here.</article><i>→</i>
+<article><b>3 · GitLab</b>Reviews the chart and site values. CI checks the three manifest digests.</article>
+</section>
+<div class="line">↓ &nbsp; 4 · Argo CD reads the approved Git commit and syncs the existing namespace</div>
+<aside><small>OPENSHIFT &nbsp; / &nbsp; THREE RECOMMENDED COMPUTE NODES &nbsp; / &nbsp; CPU ONLY</small>
+<section>
+<article><b>Private HTTPS Route</b>Reviewers use a browser. The router re-encrypts traffic to the web Service.</article><i>→</i>
+<article><b>2–4 web pods</b>Caddy → OAuth2 Proxy → Platewise. Shared AD login, role checks and edit conflict protection.</article><i>↔</i>
+<article><b>Shared RWX volume</b>Job checkpoints, exclusive claims, media, evidence, watchlist and training data.</article>
+</section>
+<p>2–8 processing workers claim different jobs from the volume. If a worker stops, another worker can resume its saved checkpoint after the lock is released.</p>
+</aside>
+<section class="stores">
+<article><small>IDENTITY</small><b>Company AD via OIDC</b>Group membership permits review. Named administrators manage lists and training.</article>
+<article><small>CAPACITY</small><b>Independent CPU scaling</b>Web target 65% · Worker target 55%. One video stays on one worker.</article>
+<article><small>RECOVERY</small><b>Spread and disruption budgets</b>Use replicated storage with cross-node locks and fencing. Test node loss before rollout.</article>
+</section>
+<footer><a href="README.md">First deployment</a> · <a href="SETTINGS.md">Helm values and sizing</a> · <a href="it/REQUEST.md">Platform checklist</a></footer>
+</main></html>

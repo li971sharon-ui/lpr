@@ -1,0 +1,6 @@
+apiVersion: v2
+name: platewise
+description: Multi-worker HA Platewise for disconnected OpenShift with AD-backed OIDC
+version: 2.2.6
+appVersion: "2.2.6"
+type: application

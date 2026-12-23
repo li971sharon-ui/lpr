@@ -1,0 +1,18 @@
+{
+  "mode": "entra",
+  "host": "plates.example.invalid",
+  "ip": "192.0.2.1",
+  "admins": "admin@example.invalid",
+  "email_domain": "example.invalid",
+  "reviewer_group": "replace-with-group-id-or-cn",
+  "client_id": "platewise",
+  "tenant": "00000000-0000-0000-0000-000000000000",
+  "issuer": "https://adfs.example.invalid/adfs",
+  "groups_claim": "groups",
+  "scope": "openid profile email",
+  "bridge_host": "login.example.invalid",
+  "dc": "dc01.example.invalid",
+  "users_dn": "OU=Users,DC=example,DC=invalid",
+  "groups_dn": "OU=Groups,DC=example,DC=invalid",
+  "bind_dn": "CN=platewise-reader,OU=Services,DC=example,DC=invalid"
+}

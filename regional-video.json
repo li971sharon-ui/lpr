@@ -1,0 +1,69 @@
+{
+  "iran": {
+    "sha256": "f4104c3607eaa02c34c0ea9b088b19cf61a188ae0c5e3cbe19eb11a01f00b45a",
+    "frames": 1531,
+    "tracks": 23,
+    "composites": 10,
+    "old": {
+      "partial_suggestions": 6,
+      "none": 17
+    },
+    "old_spot_check": {
+      "wrong": 4,
+      "abstain": 2
+    },
+    "new": {
+      "full_suggestions": 4,
+      "partial_suggestions": 6,
+      "none": 13
+    },
+    "new_spot_check": {
+      "full": 4,
+      "partial": 2,
+      "partial70": 1
+    }
+  },
+  "Ahmed-Khaled2": {
+    "sha256": "ec5fff601ba4793bad58c06de36b0a688a53ddb42ba650a4ea06736ad02c30bf",
+    "frames": 336,
+    "tracks": 8,
+    "composites": 4,
+    "old": {
+      "none": 6,
+      "partial_suggestions": 2
+    },
+    "old_spot_check": {
+      "partial": 1,
+      "partial70": 0
+    },
+    "new": {
+      "none": 6,
+      "partial_suggestions": 1,
+      "full_suggestions": 1
+    },
+    "new_spot_check": {
+      "full": 1
+    }
+  },
+  "AhmAshraf1": {
+    "sha256": "d96cb75e9c854b924461d948f51bde26a06a09e51ae6821411f6e7e36e0296df",
+    "frames": 84,
+    "tracks": 4,
+    "composites": 3,
+    "old": {
+      "partial_suggestions": 2,
+      "none": 2
+    },
+    "old_spot_check": {
+      "wrong": 1
+    },
+    "new": {
+      "full_suggestions": 1,
+      "none": 2,
+      "partial_suggestions": 1
+    },
+    "new_spot_check": {
+      "full": 1
+    }
+  }
+}

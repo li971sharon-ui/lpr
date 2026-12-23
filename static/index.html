@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platewise · Plate recovery</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+<script src="/static/training.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong class="logo"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 13V9Q4 6 7 6H12 M24 6H29Q32 6 32 9V13 M32 23V27Q32 30 29 30H24 M12 30H7Q4 30 4 27V23"/><rect x="8" y="12" width="20" height="12" rx="3" stroke="none" fill="currentColor"/><path d="M13 18H16M20 18H23" stroke="white" stroke-width="2"/></svg>Platewise</strong>
+  <span class="local"><i></i>Local processing</span>
+  <button id="watch">Watchlist</button><button id="training">Train characters</button><button id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1M12 17h.01"/></svg>How it works</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Plate recovery</h1>
+    <p>Enhance images, locate license plates and review possible readings from photos or video.</p>
+  </section>
+  <section class="upload" aria-label="New jobs">
+    <input id="files" type="file" hidden multiple>
+    <button id="drop">
+      <svg class="media" aria-hidden="true" viewBox="0 0 100 72" fill="none">
+        <g transform="rotate(12 69 38)"><rect x="38" y="12" width="54" height="44" rx="7" fill="#0e7368"/><path d="M66 25L80 34L66 43Z" fill="white"/></g>
+        <g transform="rotate(-10 38 38)"><rect x="10" y="15" width="55" height="44" rx="7" fill="white" stroke="#8bb9b4"/><rect x="15" y="20" width="45" height="34" rx="4" fill="#dff6f1"/><circle cx="47" cy="29" r="4" fill="#eab25c"/><path d="M15 47L28 33Q30 31 32 33L50 54H19Q15 54 15 50Z" fill="#50ada0"/><path d="M35 54L48 41Q50 39 52 41L60 49V50Q60 54 56 54Z" fill="#0f675e"/></g>
+      </svg>
+      <strong>Drop images or videos here</strong>
+      <span>One or more files · Up to 512 MB each</span>
+      <span class="browse"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Browse files</span>
+    </button>
+    <div id="batch"></div>
+    <div class="extra"><button id="sample">Try sample</button><label for="script">Batch language</label><select id="script"><option value="ask">Ask once per movie</option><option value="latin">Latin (A–Z, 0–9)</option><option value="eg">Egypt · Arabic</option><option value="ir">Iran · Farsi</option><option value="arabic">Arabic (experimental)</option><option value="persian">Persian (experimental)</option><option value="crop">Extract only</option></select></div>
+    <details class="mission"><summary>Movie settings &amp; plate layout</summary>
+      <label>Text on each plate <select id="plateLayout">
+        <option value="auto">Automatic</option>
+        <option value="single">Single line</option>
+        <option value="stacked">Two lines · join top then bottom</option>
+        <option value="parallel">Two lines · Arabic above Latin</option>
+        <option value="dubai">Dubai · letter code and digits</option>
+      </select></label>
+      <p>Two-line Arabic / Latin and Dubai layouts use the Latin reading as the main registration. They override the language choice for recognition.</p>
+      <label><input type="checkbox" id="markers" checked> Read visible country and city names</label>
+      <label><input type="checkbox" id="collage"> Grid of cropped plates</label>
+      <div id="gridSettings" hidden><label>Plates down <input id="gridH" type="number" required min="1" max="99" value="2"></label>
+      <label>Plates across <input id="gridW" type="number" required min="1" max="99" value="2"></label>
+      <p>One cropped plate per equal cell, up to 144 per photo. Leave off for ordinary photos and grids of vehicle photos. Movies ignore this setting.</p></div>
+      <label>Minimum readable characters for partial plates <input type="number" id="minKnown" min="1" max="15" step="1" required value="4"></label>
+      <p>Platewise checks the whole movie first. A supported full reading takes priority. Question marks do not count. You can change this after recognition. Watchlist alerts still require at least 70% coverage.</p>
+    </details>
+    <div class="controls">
+      <div class="switch" role="group" aria-label="Processing mode">
+        <button aria-pressed="true" data-mode="guided"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Guided</button>
+        <button aria-pressed="false" data-mode="auto"><svg viewBox="0 0 24 24"><path d="M14 2L4 14h7l-1 8 10-12h-7Z"/></svg>Automatic</button>
+      </div>
+      <span id="explain">Approve each stage before continuing.</span>
+      <button class="primary" id="start" disabled><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor"/></svg><span>Start processing</span></button>
+    </div>
+  </section>
+  <div id="delivery" role="status"></div><div id="watchHits" role="alert"></div><div id="notice" role="alert"></div>
+  <section id="queue"><div class="queueTools"><h2>Jobs <span id="count">0</span></h2>
+    <button id="restoreList" hidden>Restore jobs</button>
+    <button id="removeJobs" class="danger" hidden>Delete jobs…</button>
+    <button id="clearList" title="Hide completed, stopped and failed jobs on this browser. Your files stay saved.">Clear results</button>
+    <button class="primary" id="batchOpen">Review results</button></div>
+    <div id="listMessage" role="status" class="meta"></div>
+    <p><a style="color:#006456;font-weight:600" href="/static/compare.html" target="_blank" rel="noopener">Excel reports &amp; accuracy</a></p>
+    <div id="queueState" role="status" class="meta"></div>
+    <div id="jobs"></div>
+  </section>
+</main>
+<dialog id="deleteJobs" aria-labelledby="deleteHeading">
+  <div class="top"><h2 id="deleteHeading">Delete jobs</h2><button class="close" aria-label="Cancel deletion">×</button></div>
+  <p>Deleting a job permanently removes its saved media and all its results for everyone. Your original upload on disk stays in place.</p>
+  <label><input type="checkbox" id="removeAll"> Select all listed jobs</label>
+  <div id="removeList"></div>
+  <div class="queueTools"><span id="removeStatus" role="status"></span><button class="danger" id="removeConfirm" disabled>Delete selected jobs</button></div>
+</dialog>
+<dialog id="batchReview" aria-labelledby="batchTitle">
+  <div class="queueTools"><h2 id="batchTitle">Review results</h2>
+    <select id="phase" aria-label="Review stage"><option value="3">Recognition</option><option value="2">Extraction</option><option value="1">Enhancement</option></select>
+    <button id="batchReload">Refresh</button><button class="close" aria-label="Close review">×</button>
+  </div>
+  <div class="batchHelp">Click a result to select it. Shift-click to select a range. Open Details to correct a reading or decide a watchlist match.</div>
+  <div id="batchList"></div>
+  <div class="queueTools"><label><input type="checkbox" id="batchAll"> Select all</label>
+    <span id="batchStatus" role="status"></span><button class="primary" id="batchAccept" disabled>Approve selected</button>
+  </div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="top"><h2 id="guideTitle">How it works</h2><button class="close" aria-label="Close">×</button></div>
+  <p>Each file becomes a separate job on this device. For video, approve an enhancement preview first. Every decodable frame is then scanned. Plate tracks combine up to seven complementary views. Repeated readings appear under one vehicle when the evidence agrees. Unverified objects stay available for inspection. Choose a batch language or override it per movie. Jobs run in upload order, skipping paused jobs and reviews. Choose Resume beside a paused, stopped or failed file to continue from the last saved step. A stopped review returns to approval. If no job starts for 10 seconds, Resume also appears on waiting files.</p><p>Drop phone photos, camera files, movies or recorder exports. Supports JPEG, HEIC, AVIF, PNG, WebP, TIFF, GIF, MP4, MOV, MKV, AVI, WebM, MPEG-TS and more. Encrypted and proprietary footage may need an export from the recorder.</p>
+  <ol><li><b>Enhance.</b> Compare the original with the adjusted image.</li><li><b>Extract.</b> Inspect the detected locations and plate crops.</li><li><b>Read.</b> Check the suggested text and scores, then open a printable report.</li></ol>
+  <p>Guided mode waits for approval after each stage. To reject a result, stop the job. Automatic mode pauses for language input when the language is unset. Choose a known language to run unattended.</p>
+  <p class="limits"></p>
+  <p>Scores reflect model confidence. Verify readings against the original. Deleting a job removes its local media and results.</p>
+</dialog>
+<dialog id="review" aria-labelledby="jobTitle">
+  <div class="top"><h2 id="jobTitle"></h2><button class="close" aria-label="Close">×</button></div>
+  <div id="result"></div>
+  <div id="actions"></div>
+</dialog>
+<dialog id="trainer" aria-labelledby="trainingTitle">
+<div class="top"><h2 id="trainingTitle">Train characters</h2><button class="close" aria-label="Close">×</button></div>
+<p>Choose an image and drag around one character, including its dots. Select a key below, then press Teach. A single-character image needs no selection.</p>
+<input type="file" id="glyphFile" accept="image/*" aria-label="Character image">
+<canvas id="glyphCanvas" hidden></canvas>
+<div class="tools"><input id="letter" maxlength="1" placeholder="–" dir="auto" aria-label="Correct character"><bdo id="letterLatin" dir="ltr" hidden></bdo><button id="teach" class="primary">Teach</button><button id="guess">Suggest</button></div>
+<div id="trainingKeys" class="keypad"></div>
+<p id="learnNote" role="status"></p>
+<p>Or import a ZIP with one folder per character, for example <bdi>ب/01.png</bdi> or A/02.jpg. Up to 3,000 images and 100 MB expanded.</p>
+<input id="dataset" aria-label="Import character collection" type="file" accept=".zip">
+<p>Examples stay in this workspace after jobs are deleted. Suggestions compare stored shapes and never override OCR. Similarity is not a probability.</p>
+<div id="library" class="tools"></div>
+</dialog>
+<dialog id="readingDialog" aria-labelledby="readingTitle">
+<div class="top"><h2 id="readingTitle">Enter reading</h2><button class="close" aria-label="Close">×</button></div>
+<img id="platePreview" alt="Plate to correct">
+<p>Select each character from left to right as seen on the plate. Use ? for a gap. Save an empty reading to clear it.</p>
+<div class="tools"><input id="manualPlate" maxlength="24" dir="ltr" aria-label="Plate reading"><button id="backKey">Delete last</button><button id="blankKey">Clear</button></div>
+<div id="manualSlots" dir="ltr" aria-live="polite"></div>
+<bdo id="manualLatin" dir="ltr" hidden></bdo><div id="readingKeys" class="keypad"></div>
+<button id="applyReading" class="primary">Save reading</button></dialog>
+<dialog id="watchDialog" aria-labelledby="watchTitle">
+<div class="top"><h2 id="watchTitle">Plate watchlist</h2><button class="close" aria-label="Close">×</button></div>
+<p>Paste one full plate per line or import a file. Use the first column in Excel or CSV. Store leading zeros as text.</p>
+<div class="tools"><select id="listType" aria-label="Import type"><option value="table">Excel, CSV or TXT</option><option value="vehicle">Vehicle photo</option><option value="plateimage">Cropped plate</option><option value="listimage">Screenshot or scan</option></select>
+<select id="listScript" hidden aria-label="Image language"><option value="">Choose language</option><option value="latin">Latin</option><option value="eg">Egypt · Arabic</option><option value="ir">Iran · Farsi</option><option value="arabic">Arabic</option><option value="persian">Persian</option></select>
+<input type="file" id="listFile" aria-label="Import file"></div>
+<p id="listNote" role="status"></p>
+<label>Watchlist digits <select id="digitRegion"><option value="">Keep as entered</option><option value="eg">Egypt · ٠١٢٣</option><option value="ir">Iran · ۰۱۲۳</option><option value="arabic">Arabic · ٠١٢٣</option><option value="persian">Persian · ۰۱۲۳</option><option value="latin">Latin · 0123</option></select></label>
+<textarea id="plateList" rows="7" placeholder="One full plate per line" aria-label="Watchlist plates" dir="auto"></textarea>
+<p id="digitLabel" hidden></p>
+<textarea id="watchDigits" aria-label="Latin digits preview" dir="ltr" rows="5" readonly hidden></textarea>
+<p>Check imported text before saving. Exact and partial suggestions require 70% coverage with no conflicts. Ambiguous matches and weak evidence stay in review by default.</p>
+<label><input type="checkbox" id="allAlerts"> Also notify me about review-only suggestions on this browser</label>
+<div class="tools"><button id="testNotify">Test desktop alert</button><button id="saveList" class="primary">Save watchlist</button></div>
+</dialog>
+</body></html>

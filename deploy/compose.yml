@@ -1,0 +1,62 @@
+services:
+  platewise:
+    build:
+      context: ..
+      target: app
+    restart: unless-stopped
+    environment:
+      TMPDIR: /data
+      PLATEWISE_ORIGIN: https://${PLATEWISE_HOST:?Set the private server hostname}
+      PLATEWISE_ADMINS: ${PLATEWISE_ADMINS:?Set administrator usernames}
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=128m
+    
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "${PLATEWISE_IP:?Set the private interface address}:443:443"
+  identity:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
+    network_mode: service:platewise
+    restart: unless-stopped
+    environment:
+      OAUTH2_PROXY_HTTP_ADDRESS: 127.0.0.1:4180
+      OAUTH2_PROXY_UPSTREAMS: http://127.0.0.1:8765/
+      OAUTH2_PROXY_PROVIDER: ${IDENTITY_PROVIDER:-oidc}
+      OAUTH2_PROXY_OIDC_ISSUER_URL: ${OIDC_ISSUER:?Set the company issuer}
+      OAUTH2_PROXY_SCOPE: ${OIDC_SCOPE:-openid profile email}
+      OAUTH2_PROXY_OIDC_GROUPS_CLAIM: ${GROUP_CLAIM:-groups}
+      OAUTH2_PROXY_CLIENT_ID: ${OIDC_CLIENT_ID:?Set the client id}
+      OAUTH2_PROXY_CLIENT_SECRET_FILE: /run/secrets/client
+      OAUTH2_PROXY_COOKIE_SECRET_FILE: /run/secrets/cookie
+      OAUTH2_PROXY_EMAIL_DOMAINS: ${COMPANY_DOMAIN:?Set company domain}
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_COOKIE_EXPIRE: 1h
+      OAUTH2_PROXY_COOKIE_SECURE: "true"
+      OAUTH2_PROXY_COOKIE_SAMESITE: lax
+      OAUTH2_PROXY_PASS_USER_HEADERS: "true"
+      OAUTH2_PROXY_REDIRECT_URL: https://${PLATEWISE_HOST}/oauth2/callback
+    command: ["--trusted-proxy-ip=127.0.0.1/32", "--allowed-group=${REVIEWER_GROUP:?Set the authorized group}"]
+    secrets: [client,cookie]
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    network_mode: service:platewise
+    environment:
+      PLATEWISE_HOST: ${PLATEWISE_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs:/data
+      - config:/config
+volumes:
+  data:
+  certs:
+  config:
+secrets:
+  client:
+    file: ./client.secret
+  cookie:
+    file: ./cookie.secret

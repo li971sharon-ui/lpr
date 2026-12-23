@@ -1,0 +1,322 @@
+Platewise 2.2.5 on OpenShift
+Use Bash on Linux. Run commands one at a time. Replace company-specific examples with IT-approved values.
+Slides 19–21 show YAML for your text editor. Slide 14 shows the expected checksum after the command. Slide 31 lists digests for comparison.
+
+Before Jenkins, commit these 17 paths relative to the repository root.
+
+.gitignore
+.gitlab-ci.yml
+Jenkinsfile
+README.md
+chart/Chart.yaml
+chart/templates/_helpers.tpl
+chart/templates/access.yaml
+chart/templates/config.yaml
+chart/templates/deployment.yaml
+chart/templates/scaling.yaml
+chart/templates/storage.yaml
+chart/values.schema.json
+chart/values.yaml
+ci/publish.sh
+ci/verify.sh
+images.tsv
+site.example.yaml
+
+Stage Platewise-images-amd64.tar read-only on the Jenkins agent. Keep it outside Git.
+PW_ARCHIVE=/srv/platewise/2.2.5/Platewise-images-amd64.tar  (example agent path)
+PW_SHA256=e51257271899d71c69da45d4941eb1cdb47f115e31309d21146d0e87933b1fd8
+PW_REGISTRY=registry.corp.test/docker-local/platewise  (example JFrog prefix)
+
+After Jenkins, copy promotion/images.yaml unchanged to chart/images.yaml. Edit chart/site.yaml and commit both files together.
+
+Slide 2   What to send before and after Jenkins
+------------------------------------------------------------------------
+Before Jenkins
+Push the 17 files from platewise-gitops.zip to GitLab. Give the Jenkins administrator Platewise-images-amd64.tar and its approved checksum.
+After Jenkins
+Download promotion/images.yaml. Copy it unchanged to chart/images.yaml. Edit chart/site.yaml and submit both files together.
+After approval
+GitLab verifies the images in JFrog. The platform team syncs the approved commit with Argo CD. See slides 30–32 for file lists and upgrades.
+
+Slide 3   1. Gather the files and permissions
+------------------------------------------------------------------------
+Your workstation
+Use a Linux Bash terminal with Git 2.28 or newer and unzip. Ask IT for approved GitLab SSH or HTTPS access. Helm 3 allows local checks.
+Your release folder
+Copy platewise-gitops.zip, Platewise-images-amd64.tar and its .sha256 file from 08-OpenShift to a fresh folder. Keep the tar outside Git.
+Your platform team
+Send it/REQUEST.md to IT. Ask for the GitLab group, JFrog prefix, OpenShift namespace, Route hostname and AD settings.
+
+Slide 4   2. Create an empty private project in GitLab
+------------------------------------------------------------------------
+New project
+In your company GitLab, select New project/repository, then Create blank project. Choose your approved group.
+Project settings
+Enter Platewise GitOps as the name and platewise-gitops as the slug. Choose Private. Leave the README option unchecked.
+Clone URL
+Select Create project. Copy the SSH or HTTPS clone URL from the empty project page or the Code menu. Keep it for step 7.
+
+Slide 5   3. Open the project folder in Bash
+------------------------------------------------------------------------
+Run one line at a time. Use a fresh working directory containing the ZIP. Stay in platewise-gitops for all later Git commands.
+git --version
+pwd
+ls -l platewise-gitops.zip
+unzip platewise-gitops.zip
+cd platewise-gitops
+ls -a
+The ZIP creates platewise-gitops/. Its contents belong at the repository root. Check for both hidden files, .gitignore and .gitlab-ci.yml.
+
+Slide 6   4. Check two files before the first push
+------------------------------------------------------------------------
+Jenkinsfile
+Check the agent label 'platewise-offline' and credentialsId 'platewise-jfrog-publisher'. Change them only if IT specifies different names.
+.gitlab-ci.yml
+Check default.tags against the GitLab runner tag. Keep [platewise-offline] if it matches. The Jenkins agent label is a separate setting.
+All other files
+Keep the other 15 files unchanged. Wait for Jenkins to finish before adding chart/site.yaml and chart/images.yaml.
+
+Slide 7   5. Set your name and email for this repository
+------------------------------------------------------------------------
+When Bash asks, enter your name and the work email registered in GitLab. Press Enter after each answer.
+git init -b main
+read -r -p 'Your full name: ' FULL_NAME
+read -r -p 'Your GitLab work email: ' WORK_EMAIL
+git config --local user.name "$FULL_NAME"
+git config --local user.email "$WORK_EMAIL"
+git config --local --get user.email
+Check the last line for your email address. Git uses this identity in commits. Your company still authenticates you separately.
+
+Slide 8   6. Check exactly what will go into GitLab
+------------------------------------------------------------------------
+The first two commands select the files for your first commit. The status output should show each new file with an A.
+git add .gitignore .gitlab-ci.yml Jenkinsfile README.md
+git add chart ci images.tsv site.example.yaml
+git status --short
+git ls-files | wc -l
+Expect 17 files. Compare git ls-files with slide 30. Keep archives, credentials and the it/ directory outside Git.
+
+Slide 9   7. Save the first commit and connect to GitLab
+------------------------------------------------------------------------
+At the prompt, paste the clone URL from step 2. Keep the quotation marks around "$GITLAB_URL" in the command.
+git commit -m "Add Platewise HA deployment project"
+read -r -p 'Paste the GitLab clone URL: ' GITLAB_URL
+git remote add origin "$GITLAB_URL"
+git remote -v
+Both origin entries should point to your company group and platewise-gitops repository. Check the host and group before pushing.
+
+Slide 10   8. Push the first commit to the main branch
+------------------------------------------------------------------------
+Use your approved corporate sign-in method. A successful push publishes the local main branch in GitLab.
+git push -u origin main
+git status
+git rev-parse --short HEAD
+Refresh the GitLab project. Compare the short commit ID and check that Jenkinsfile, .gitlab-ci.yml, chart and ci are visible.
+
+Slide 11   9. Check the first pipeline and protect main
+------------------------------------------------------------------------
+First pipeline
+Open Build, then Pipelines. Confirm that validate passes. The first push has no chart/images.yaml, so GitLab skips verify_jfrog.
+Branch rules
+In Settings, open Repository and Branch rules. Have a maintainer make main the protected default branch. Use merge requests for later changes.
+If validation is pending
+Check whether a runner with the tag from .gitlab-ci.yml is online and allowed to run this project. It needs Bash, Helm 3 and Skopeo.
+
+Slide 12   10. Ask a maintainer to add two GitLab variables
+------------------------------------------------------------------------
+Where to add them
+In GitLab Settings, open CI/CD, expand Variables and choose Add variable. Protect both entries and restrict them to approved jobs.
+APPROVED_REGISTRY
+Choose Variable. Enter the approved JFrog host and repository path, without https:// or a trailing slash. Use the same value as PW_REGISTRY in Jenkins.
+JFROG_AUTH_FILE
+Choose File. IT supplies the read-only JFrog authentication JSON. The GitLab job only needs permission to read the published manifests.
+
+Slide 13   11. Configure the Jenkins job with your administrator
+------------------------------------------------------------------------
+Job definition
+Create a Pipeline job. Select Pipeline script from SCM, choose Git and enter the clone URL. Use a read-only checkout credential.
+Branch and script
+Set the branch to */main and Script Path to Jenkinsfile. Jenkins reads that file from GitLab. IT sets the environment variables in step 13.
+Publisher credential
+IT adds a Jenkins Secret file with ID platewise-jfrog-publisher. It needs read and publish access to the approved JFrog location.
+
+Slide 14   12. Verify the Jenkins image archive
+------------------------------------------------------------------------
+From platewise-gitops/, run the command below. Compare the result with the independently approved SHA-256 for Platewise 2.2.5.
+sha256sum ../Platewise-images-amd64.tar
+
+e51257271899d71c69da45d4941eb1cdb47f115e31309d21146d0e87933b1fd8
+Use the 64 characters above for PW_SHA256. The complete Platewise-OpenShift-HA-2.2.5-amd64.tar has a different checksum.
+
+Slide 15   13. Ask IT to set three Jenkins environment variables
+------------------------------------------------------------------------
+PW_ARCHIVE
+Stage the tar read-only on the agent. Enter its absolute path, for example /srv/platewise/2.2.5/Platewise-images-amd64.tar.
+PW_SHA256
+Paste the exact checksum from step 12, with no filename, spaces or prefix. The supplied Jenkinsfile has no parameter form.
+PW_REGISTRY
+Enter the same prefix as APPROVED_REGISTRY. Replace registry.corp.test/docker-local/platewise with your JFrog path. Omit https:// and the final slash.
+
+Slide 16   14. Run Jenkins and download its output
+------------------------------------------------------------------------
+Start the build
+Choose Build Now or ask the Jenkins administrator to run the job. Confirm the checkout is the reviewed main commit from step 8.
+Read the build result
+Jenkins verifies the tar, publishes app, gateway and identity to JFrog and checks their digests. Wait for SUCCESS.
+Download the artifact
+Open the successful build’s Artifacts and download promotion/images.yaml. Save it outside the checkout. Compare its contents with slide 31.
+
+Slide 17   15. Create a branch for the site configuration
+------------------------------------------------------------------------
+Paste the full path to the downloaded file when prompted. For example, enter /home/sam/Downloads/images.yaml without extra quotes.
+git switch main
+git pull --ff-only origin main
+git switch -c configure-production
+cp site.example.yaml chart/site.yaml
+read -r -p 'Full path to images.yaml: ' IMAGES_FILE
+cp "$IMAGES_FILE" chart/images.yaml
+git status --short
+Expect two untracked files marked ?? in chart. Edit site.yaml only. Keep images.yaml exactly as Jenkins generated it.
+
+Slide 18   16. Open the settings file in a text editor
+------------------------------------------------------------------------
+Edit chart/site.yaml only. Replace the example values on the next four slides with settings from IT. Keep the original indentation and all other keys.
+nano chart/site.yaml
+In nano, press Ctrl+O, Enter and Ctrl+X to save and exit when finished. Use spaces for YAML indentation.
+
+Slide 19   17. Set the hostname, pull secret and storage
+------------------------------------------------------------------------
+Set host to the Route DNS name without https://. Use the registry pull Secret and ingress namespace from IT. Confirm the 512 MiB upload limit.
+Example values for chart/site.yaml
+host: platewise.apps.corp.test
+pullSecret: platewise-jfrog-pull
+ingressNamespace: openshift-ingress
+maxUploadMiB: 512
+storage:
+  existingClaim: ""
+  size: 500Gi
+  className: corp-cephfs
+For an existing RWX claim, enter its name in existingClaim. Otherwise leave it empty and confirm size and className with IT.
+
+Slide 20   18. Set the sign-in and administrator details
+------------------------------------------------------------------------
+Replace these examples with your AD-backed OIDC settings. Register https://YOUR-HOST/oauth2/callback using the Route host from step 17.
+Example values for chart/site.yaml
+identity:
+  issuer: https://sso.corp.test/adfs
+  clientID: platewise
+  credentials: platewise-oidc
+  emailDomain: corp.test
+  adminEmails: ["admin@corp.test"]
+  allowedGroup: Platewise-Reviewers
+credentials is the name of an existing OpenShift Secret. Keep the client password and cookie key out of this file. Every admin also needs reviewer access.
+
+Slide 21   19. Complete the same identity section
+------------------------------------------------------------------------
+Add these keys under the same identity block. Include the issuer, token, userinfo and signing-key endpoint IPs in egressCIDRs. Confirm port with IT.
+Example values for chart/site.yaml
+  groupsClaim: groups
+  emailClaim: email
+  scope: openid profile email
+  caConfigMap: platewise-company-ca
+  egressCIDRs: ["198.51.100.29/32"]
+  port: 443
+For a private issuer, ask IT for the ConfigMap containing ca.crt. Use an empty string for caConfigMap if the issuer already has trusted certificates.
+
+Slide 22   20. Confirm scaling and resource limits
+------------------------------------------------------------------------
+web and worker
+With CPU metrics, keep autoscaling true. Set minReplicas, maxReplicas and targetCPU to 2, 4 and 65 for web and 2, 8 and 55 for worker.
+Fixed replica option
+Without CPU metrics, set autoscaling to false in both sections. Keep replicas at 2 or the agreed count for each tier.
+resources
+Confirm resources with IT. The initial four pods request 5.4 CPUs and 12.5 GiB of memory. See SETTINGS.md for limits and rollout capacity.
+
+Slide 23   21. Check both files before you commit
+------------------------------------------------------------------------
+Expect a registry prefix plus app, gateway and identity digests. Keep the generated values unchanged. The validation command requires Bash and Helm 3.
+cat chart/images.yaml
+git status --short
+bash ci/verify.sh validate
+If you have no local Helm, let the GitLab validate job run on your branch. Resolve errors before merging. Local validation does not contact JFrog.
+
+Slide 24   22. Stage and review only the two new files
+------------------------------------------------------------------------
+The name list should contain only chart/images.yaml and chart/site.yaml. Read the full diff. Press q to exit the viewer if it opens.
+git add chart/site.yaml chart/images.yaml
+git diff --cached --name-only
+git diff --cached
+Check for credentials, private keys, tokens and sample addresses. If you find any, stop, correct the files and stage them again.
+
+Slide 25   23. Push the configuration branch
+------------------------------------------------------------------------
+The push sends your configuration branch to GitLab. The main branch stays unchanged until the merge request is approved and merged.
+git commit -m "Configure Platewise for OpenShift"
+git push -u origin configure-production
+git status
+Look for a clean working tree. Follow the merge request link in the push output or open the project in GitLab.
+
+Slide 26   24. Merge the configuration and check both jobs
+------------------------------------------------------------------------
+Create a merge request
+Open Merge requests and choose New merge request. Select configure-production as the source and main as the target. Compare the branches.
+Review and merge
+Ask the owner to review both files. Check that validate passes for the branch commit and obtain approval before merging.
+Verify protected main
+Open Build → Pipelines for the merged commit on main. Both validate and verify_jfrog must pass. Copy the full commit SHA from GitLab.
+
+Slide 27   25. Give the platform team the approved revision
+------------------------------------------------------------------------
+Send the handoff
+Provide the GitLab clone URL, merged main commit SHA, existing OpenShift namespace and it/application.example.yaml from the release.
+Confirm Argo CD settings
+Use application and release name platewise, source path chart, branch main and values files site.yaml then images.yaml. The platform team selects its AppProject and cluster.
+Request manual sync
+Ask the team to review the diff and sync that exact commit. Confirm Synced and Healthy. Keep the example YAML outside GitLab.
+
+Slide 28   26. Verify the first deployment
+------------------------------------------------------------------------
+With an approved oc login, check for at least two ready web pods, two ready workers and a Bound shared claim. Otherwise ask IT for these results.
+read -r -p 'Existing OpenShift namespace: ' NS
+oc -n "$NS" get deployment,pods,hpa,pdb,pvc,route
+oc -n "$NS" get pods -o wide
+oc -n "$NS" get route platewise -o jsonpath='{.spec.host}'
+Open the Route host over HTTPS. Sign in and select Try sample, Guided and Latin. Expect KX4827. Have IT check the shared storage locks before real jobs.
+
+Slide 29   If something goes wrong
+------------------------------------------------------------------------
+Git rejects the push
+Check git remote -v and the target branch. Ask the maintainer about access. If the repository already has commits, stop and coordinate with its owner. Never force push.
+Jenkins fails
+Check the agent path, approved archive digest, registry prefix and publisher credential ID. Use images.yaml only from a successful build.
+GitLab or Argo CD fails
+Check the failed job log. A protected variable, private CA, pull Secret or claim may need IT attention. Send the job ID and sanitized error text. Keep credentials private.
+
+Slide 30   GitLab file list before Jenkins
+------------------------------------------------------------------------
+Repository root (6)
+.gitignore, .gitlab-ci.yml, Jenkinsfile, README.md, images.tsv and site.example.yaml
+ci/ and chart/ (5)
+ci/publish.sh, ci/verify.sh, chart/Chart.yaml, chart/values.yaml and chart/values.schema.json
+chart/templates/ (6)
+_helpers.tpl, access.yaml, config.yaml, deployment.yaml, scaling.yaml and storage.yaml
+
+Slide 31   How to check the Jenkins output
+------------------------------------------------------------------------
+Compare promotion/images.yaml with images.tsv. The registry must match PW_REGISTRY. These are the three image digests for 2.2.5.
+app
+sha256:c2c9829a800904ef1f3bd5a9d7a0df2b23812abacbacc68cead9a9f643139284
+gateway
+sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424
+identity
+sha256:01da265f8e371e6d3043b97829e171f3e4d53f9dc3817be15fb4fc29c92fe2a6
+Look under imageDigests for app, gateway and identity. If any digest differs, stop and check the release and build number. Keep the generated file intact.
+
+Slide 32   If you already have a GitLab deployment
+------------------------------------------------------------------------
+Before Jenkins
+Ask the platform team to pause sync. Keep your site settings. Review the 17 new files against your repository, including any local runner or credential names.
+Publish 2.2.5
+Agree on a reviewed release branch with IT. The Jenkins job must read the new images.tsv. Use the 2.2.5 archive and checksum from step 12.
+After Jenkins
+Submit the updated files with the new chart/images.yaml and reviewed chart/site.yaml. Verify both GitLab jobs on protected main before Argo CD syncs.

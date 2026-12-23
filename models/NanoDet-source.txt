@@ -1,0 +1,5 @@
+OpenCV Zoo NanoDet-Plus m 1.5x 416, unmodified model renamed vehicle.onnx.
+https://github.com/opencv/opencv_zoo/tree/main/models/object_detection_nanodet
+object_detection_nanodet_2022nov.onnx
+SHA-256 4b82da9944b88577175ee23a459dce2e26e6e4be573def65b1055dc2d9720186
+Apache 2.0. See NanoDet-LICENSE.txt. Platewise uses a custom CPU decoder.

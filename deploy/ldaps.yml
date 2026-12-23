@@ -1,0 +1,40 @@
+services:
+  directory:
+    image: ghcr.io/dexidp/dex:v2.43.1
+    network_mode: service:platewise
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        PLATEWISE_BIND="$$(cat /run/secrets/bind)"
+        test -n "$$PLATEWISE_BIND"
+        export PLATEWISE_BIND
+        exec /usr/local/bin/dex serve /run/secrets/dex
+    volumes:
+      - directory_state:/var/dex
+    secrets: [dex,directory_ca,bind]
+  gateway:
+    environment:
+      BRIDGE_HOST: ${BRIDGE_HOST:?Specify the Dex DNS hostname}
+    volumes:
+      - ./Caddyfile.ldaps:/etc/caddy/Caddyfile:ro
+      - ./bridge.crt:/etc/caddy/bridge.crt:ro
+    secrets: [bridge_key]
+  identity:
+    environment:
+      OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
+    command: ["--trusted-proxy-ip=127.0.0.1/32", "--allowed-group=${REVIEWER_GROUP:?Set the authorized group}", "--provider-ca-file=/run/secrets/bridge_ca"]
+    secrets: [bridge_ca]
+secrets:
+  bind:
+    file: ./bind.secret
+  dex:
+    file: ./dex.secret
+  directory_ca:
+    file: ./directory-ca.crt
+  bridge_ca:
+    file: ./bridge-ca.crt
+  bridge_key:
+    file: ./bridge-key.secret
+volumes:
+  directory_state:

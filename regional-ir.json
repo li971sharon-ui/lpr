@@ -1,0 +1,129 @@
+{
+  "data": {
+    "original": 995,
+    "total": 836
+  },
+  "baseline": {
+    "wrong": 426,
+    "partial": 207,
+    "partial70": 81,
+    "abstain": 192,
+    "full": 11
+  },
+  "native": {
+    "full": 551,
+    "partial": 169,
+    "partial70": 129,
+    "abstain": 57,
+    "wrong": 59
+  },
+  "simulated low contrast": {
+    "full": 105,
+    "partial": 32,
+    "partial70": 18,
+    "wrong": 13,
+    "abstain": 18
+  },
+  "simulated focus blur": {
+    "full": 95,
+    "partial": 41,
+    "partial70": 24,
+    "wrong": 15,
+    "abstain": 17
+  },
+  "simulated horizontal motion": {
+    "partial": 63,
+    "partial70": 49,
+    "full": 56,
+    "abstain": 37,
+    "wrong": 12
+  },
+  "simulated diagonal motion": {
+    "full": 82,
+    "partial": 46,
+    "partial70": 28,
+    "wrong": 18,
+    "abstain": 22
+  },
+  "simulated low light and noise": {
+    "full": 95,
+    "partial": 38,
+    "partial70": 23,
+    "wrong": 17,
+    "abstain": 18
+  },
+  "simulated shadow": {
+    "full": 100,
+    "wrong": 12,
+    "partial": 41,
+    "partial70": 22,
+    "abstain": 15
+  },
+  "simulated glare": {
+    "partial": 107,
+    "partial70": 15,
+    "wrong": 12,
+    "abstain": 49
+  },
+  "simulated compression": {
+    "full": 98,
+    "wrong": 17,
+    "partial": 37,
+    "partial70": 22,
+    "abstain": 16
+  },
+  "simulated tiny": {
+    "abstain": 90,
+    "full": 18,
+    "partial": 43,
+    "partial70": 27,
+    "wrong": 17
+  },
+  "simulated oblique": {
+    "full": 96,
+    "partial": 32,
+    "partial70": 18,
+    "wrong": 24,
+    "abstain": 16
+  },
+  "real Small crop": {
+    "partial": 17,
+    "partial70": 13,
+    "full": 22,
+    "wrong": 6,
+    "abstain": 4
+  },
+  "real Clipped highlights": {
+    "partial": 21,
+    "partial70": 18,
+    "full": 55,
+    "wrong": 15,
+    "abstain": 10
+  },
+  "real Low light": {
+    "full": 86,
+    "partial": 30,
+    "partial70": 23,
+    "abstain": 10,
+    "wrong": 8
+  },
+  "real Soft edges": {
+    "full": 24,
+    "partial": 8,
+    "partial70": 8,
+    "wrong": 3,
+    "abstain": 6
+  },
+  "real Low contrast": {
+    "full": 14,
+    "partial": 8,
+    "partial70": 7,
+    "wrong": 1
+  },
+  "real Clipped shadows": {
+    "full": 10,
+    "partial": 2,
+    "partial70": 2,
+    "wrong": 1
+  }
+}

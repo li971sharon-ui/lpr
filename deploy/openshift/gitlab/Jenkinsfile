@@ -1,0 +1,17 @@
+pipeline {
+  agent { label 'platewise-offline' }
+  options { disableConcurrentBuilds(); timeout(time: 45, unit: 'MINUTES') }
+  stages {
+    stage('Check approved image archive') {
+      steps { sh 'bash ci/publish.sh check' }
+    }
+    stage('Publish to JFrog and confirm digests') {
+      steps {
+        withCredentials([file(credentialsId: 'platewise-jfrog-publisher', variable: 'JFROG_AUTH_FILE')]) {
+          sh 'bash ci/publish.sh publish'
+        }
+        archiveArtifacts artifacts: 'promotion/images.yaml', fingerprint: true
+      }
+    }
+  }
+}

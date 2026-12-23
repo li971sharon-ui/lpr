@@ -1,0 +1,73 @@
+{{- $n := include "pw.name" . -}}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $n }}
+  labels:
+    {{- include "pw.labels" . | nindent 4 }}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $n }}
+  labels:
+    {{- include "pw.labels" . | nindent 4 }}
+  annotations:
+    service.beta.openshift.io/serving-cert-secret-name: {{ $n }}-tls
+spec:
+  selector:
+    app.kubernetes.io/component: web
+    {{- include "pw.labels" . | nindent 4 }}
+  ports:
+    - {name: https, port: 443, targetPort: https}
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ $n }}
+  labels:
+    {{- include "pw.labels" . | nindent 4 }}
+  annotations:
+    haproxy.router.openshift.io/timeout: 10m
+spec:
+  host: {{ .Values.host | quote }}
+  to: {kind: Service, name: {{ $n }}}
+  port: {targetPort: https}
+  tls:
+    termination: reencrypt
+    insecureEdgeTerminationPolicy: Redirect
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $n }}
+  labels:
+    {{- include "pw.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: web
+      {{- include "pw.labels" . | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Values.ingressNamespace | quote }}
+      ports: [{protocol: TCP, port: 8443}]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: openshift-dns
+      ports:
+        - {protocol: UDP, port: 5353}
+        - {protocol: TCP, port: 5353}
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        {{- range .Values.identity.egressCIDRs }}
+        - ipBlock: {cidr: {{ . | quote }}}
+        {{- end }}
+      ports: [{protocol: TCP, port: {{ .Values.identity.port }}}]

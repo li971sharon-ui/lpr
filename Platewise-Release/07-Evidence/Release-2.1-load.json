@@ -1,0 +1,20 @@
+{
+  "images": 100,
+  "image_seconds": 63.82,
+  "video_seconds": 503.39,
+  "fps": 5,
+  "duration": 300,
+  "scanned": 1500,
+  "tracks": 30,
+  "bytes_on_disk": 199581282,
+  "clip_bytes": 6635362,
+  "architecture": "linux/amd64 emulated on Apple Silicon",
+  "cpu_limit": 4,
+  "memory_limit_gib": 5,
+  "workers": 1,
+  "mode": "automatic Latin",
+  "resolution": [
+    960,
+    320
+  ]
+}

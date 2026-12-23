@@ -1,0 +1,13 @@
+{
+  "scenes": 108,
+  "labels": 108,
+  "detections": 123,
+  "matched": 108,
+  "full": 100,
+  "top3": 100,
+  "simulated_first": 1,
+  "simulated_fused": 17,
+  "simulated_partial_correct": 59,
+  "simulated_wrong_visible": 31,
+  "simulated_unreadable": 1
+}

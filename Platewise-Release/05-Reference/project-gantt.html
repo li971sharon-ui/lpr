@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platewise · Project Gantt</title><style>
+body{font:16px/1.5 system-ui;color:#183739;background:#f1f6f5;margin:0}main{max-width:1100px;margin:4vh auto;padding:4%;background:white}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;line-height:1.1;margin:24px 0}a{color:#006c61}strong{color:#006c61}p{max-width:78ch}.scroll{overflow:auto}table{width:100%;min-width:760px;border-collapse:collapse;margin:20px 0}th,td{padding:12px 4px;border:1px solid #d8e3e1;font-size:14px}th{text-align:left;padding-left:10px}thead th{background:#ecf5f3;text-align:center}td{width:9%;text-align:center}td span{display:block;border-radius:5px;background:#dbe3ee;padding:6px 0;font-size:13px;font-weight:600}.ok{background:#c6ebdf;color:#075546}.now{background:#ffebbf;color:#784700}.gate{background:#e6defb;color:#473674}small{color:#476363}button{float:right;padding:8px 16px;border:0;border-radius:8px;background:#096a60;color:white;cursor:pointer}@media print{button{display:none}body,main{margin:0;padding:0;background:white}*{print-color-adjust:exact}table{min-width:0}@page{size:A4 landscape}}</style>
+<main><button onclick="print()">Print / Save PDF</button><strong>Platewise &nbsp; / &nbsp; Planning baseline</strong>
+<h1>Project Gantt</h1><p>17 December 2026 · Relative engineering weeks after the local build. The schedule assumes one engineer and access to representative labeled footage. Weekly columns represent estimated effort, not committed dates.</p>
+<div class="scroll"><table><thead><tr><th>Workstream</th><th>Initial build</th><th>Current</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5</th><th>Week 6</th></tr></thead><tbody>
+<tr><th>Research, architecture and SRS</th><td><span class="ok">Done</span></td><td colspan=7></td></tr>
+<tr><th>Workspace, approvals and reports</th><td><span class="ok">Done</span></td><td colspan=7></td></tr>
+<tr><th>Enhancement, detection and baseline OCR</th><td><span class="ok">Done</span></td><td colspan=7></td></tr>
+<tr><th>Full video, tracks and evidence fusion</th><td></td><td><span class="ok">Local</span></td><td><span>Verify</span></td><td colspan=5></td></tr>
+<tr><th>Image and alphabet training tools</th><td></td><td><span class="ok">Local</span></td><td><span>Verify</span></td><td colspan=5></td></tr>
+<tr><th>Watchlist, language review and alerts</th><td></td><td><span class="ok">Local</span></td><td><span>Verify</span></td><td colspan=5></td></tr>
+<tr><th>Windows and Linux installations</th><td></td><td><span class="now">Package</span></td><td colspan=2><span>Target-device tests</span></td><td colspan=4></td></tr>
+<tr><th>Private service and company sign-in</th><td></td><td><span class="now">Configure</span></td><td colspan=3><span>IT access, identity and recovery checks</span></td><td colspan=3></td></tr>
+<tr><th>Label real footage by camera and script</th><td colspan=2></td><td colspan=2><span>Collect and label</span></td><td colspan=4></td></tr>
+<tr><th>Arabic, Persian and Latin model tuning</th><td colspan=4></td><td colspan=2><span>Train and compare</span></td><td colspan=2></td></tr>
+<tr><th>Restoration and independent verifier</th><td colspan=5></td><td colspan=2><span>Paired trials</span></td><td></td></tr>
+<tr><th>Calibration and pilot decision</th><td colspan=6></td><td colspan=2><span class="gate">Acceptance review</span></td></tr>
+</tbody></table></div>
+<p><b>Decision gates</b> &nbsp; Verify complete frame coverage and track separation first. Freeze a held-out dataset before tuning. Release extra verification only if it maintains coverage and does not increase incorrect accepted characters.</p>
+<small>Local build completion describes functionality. Field accuracy and production readiness remain unverified. Future estimates depend on access to target hardware, company identity configuration and representative footage. <a href="SRS.md">Read the SRS</a></small></main></html>

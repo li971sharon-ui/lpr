@@ -1,0 +1,13 @@
+[Unit]
+Description=Offline Docker Engine for Platewise
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=notify
+Environment=PATH=/opt/platewise-engine:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/platewise-engine/dockerd
+Delegate=yes
+Restart=on-failure
+TimeoutStartSec=180
+[Install]
+WantedBy=multi-user.target

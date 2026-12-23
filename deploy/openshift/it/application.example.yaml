@@ -1,0 +1,24 @@
+# Platform team registers this in the Argo CD control namespace.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platewise
+  namespace: CHANGE_ME_ARGO_NAMESPACE
+spec:
+  project: CHANGE_ME_EXISTING_ARGO_PROJECT
+  source:
+    repoURL: CHANGE_ME_GITLAB_CLONE_URL
+    targetRevision: main
+    path: chart
+    helm:
+      releaseName: platewise
+      valueFiles: [site.yaml, images.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: CHANGE_ME_EXISTING_NAMESPACE
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false
+      - RespectIgnoreDifferences=true
+      - FailOnSharedResource=true
+  # Keep sync manual. HPA deployments omit replicas in Helm.

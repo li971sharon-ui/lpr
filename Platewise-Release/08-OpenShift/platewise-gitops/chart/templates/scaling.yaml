@@ -1,0 +1,60 @@
+{{- $n := include "pw.name" . }}
+{{- range $role := list "web" "worker" }}
+{{- $tier := index $.Values $role }}
+{{- if gt (int $tier.minReplicas) (int $tier.maxReplicas) }}{{ fail "minReplicas must not exceed maxReplicas" }}{{ end }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $n }}-{{ $role }}
+  labels:
+    {{- include "pw.labels" $ | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      {{- include "pw.labels" $ | nindent 6 }}
+      app.kubernetes.io/component: {{ $role }}
+{{- if $tier.autoscaling }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $n }}-{{ $role }}
+  labels:
+    {{- include "pw.labels" $ | nindent 4 }}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: {{ $n }}-{{ $role }}}
+  minReplicas: {{ $tier.minReplicas }}
+  maxReplicas: {{ $tier.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: {{ $tier.targetCPU }}}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - {type: Pods, value: 2, periodSeconds: 60}
+    scaleDown:
+      stabilizationWindowSeconds: 600
+      policies:
+        - {type: Pods, value: 1, periodSeconds: 120}
+{{- end }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $n }}-worker
+  labels:
+    {{- include "pw.labels" . | nindent 4 }}
+spec:
+  policyTypes: [Ingress, Egress]
+  podSelector:
+    matchLabels:
+      {{- include "pw.labels" . | nindent 6 }}
+      app.kubernetes.io/component: worker
+  ingress: []
+  egress: []

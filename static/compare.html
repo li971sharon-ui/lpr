@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platewise | Accuracy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:#163638;font:15px/1.5 system-ui,sans-serif}main,header div{width:min(1160px,93%);margin:auto}header{background:white;border-bottom:1px solid #d7e3e3}header div,.bar,.filters,.options{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header div{height:68px;justify-content:space-between}b{color:#006c5d;font-size:20px}small,p{color:#486567}h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1px;margin:35px 0 3px}p{margin:4px 0 15px}h2{margin:0;font-size:19px}section,article,.file{border-radius:16px;border:1px solid #d6e3e1;padding:20px;background:white;min-width:0}section{margin:18px 0}.pair,#metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.file{display:grid;gap:9px;background:#fbfdfd;overflow-wrap:anywhere}.file span{font-weight:650;font-size:16px}.file input{width:100%;color:transparent;font-size:0}button,input,select{font:inherit;max-width:100%}button,select,input[type=search],input::file-selector-button{background:white;border:1px solid #b8cdca;color:#145751;padding:9px 15px;border-radius:9px;font:600 14px system-ui;cursor:pointer}button:hover,input::file-selector-button:hover{background:#e2f5ef}button:disabled{opacity:.45;cursor:default}.primary{color:white;background:#007463;border-color:#007463}.primary:hover{background:#00584c}.options{gap:22px;margin:20px 0 4px;font-size:14px}input[type=checkbox]{accent-color:#007463}#jobs{padding:0 0 17px}#jobsLabel,.bar h2,.filters input{margin-right:auto}#metrics{grid-template-columns:repeat(4,minmax(0,1fr))}article strong{font-size:30px;display:block;letter-spacing:-.6px;color:#00695c}article span{font-weight:600}#counts{padding:16px 3px 0;line-height:2;font-size:14px}.scroll{overflow:auto;max-height:540px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid #e5edeb}th{position:sticky;top:0;background:#edf4f3;font-size:13px}.plate{direction:ltr;unicode-bidi:bidi-override;font-weight:600}.good{color:#00715e}.check,#message{color:#91490a}.filters{margin:18px 0}details{margin:15px 0 25px;color:#486567}summary{cursor:pointer;color:#00685c;font-weight:600}[hidden]{display:none!important}@media(max-width:800px){#metrics{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}section,article{padding:13px}.options{gap:8px}article strong{font-size:23px}}
+</style>
+<header><div><b>Platewise</b><small>Offline comparison</small></div></header>
+<main>
+<h1>Compare plate readings</h1>
+<p>Choose two Excel files. Vehicles are matched within each filename, in any order. Both workbooks stay on this device.</p>
+<section>
+<div class="bar" id="jobs" hidden><span id="jobsLabel">Checking completed jobs…</span><button id="export" disabled>Export results to Excel</button><button class="primary" id="use" disabled>Use completed jobs</button></div>
+<div class="pair">
+<label class="file"><span>1. Reference workbook</span><input type="file" id="ref" accept=".xlsx"><small id="refName">Choose Platewise-Reference-2.2.4.xlsx or your corrected copy.</small></label>
+<label class="file"><span>2. Platewise report</span><input type="file" id="report" accept=".xlsx"><small id="reportName">Choose the Excel results from your test run.</small></label>
+</div>
+<div class="options"><label><input id="whole" type="checkbox"> Count unsubmitted files as misses</label><label><input id="strict" type="checkbox"> Dataset labels and corrections only</label><label><input id="corrected" type="checkbox"> Use reviewer corrections in report</label></div>
+<div id="message" role="status"></div>
+</section>
+<div id="results" hidden>
+<div id="metrics"></div><div id="counts"></div>
+<section>
+<div class="bar"><h2>Vehicle comparison</h2><button class="primary" id="save">Download comparison Excel</button></div>
+<div class="filters"><input id="find" type="search" placeholder="Search filenames" aria-label="Search filenames"><select id="outcome" aria-label="Filter comparison"><option value="">All outcomes</option><option>Exact</option><option>Partial</option><option>Missing or incorrect</option><option>Unmatched result</option><option>Unreadable result</option><option>Reference on hold</option><option>Outside score</option><option>No reference</option><option>Not submitted</option></select><button id="prev">Previous</button><span id="range"></span><button id="next">Next</button></div>
+<div class="scroll"><table><thead><tr><th>File name</th><th>Outcome</th><th>Reference ID</th><th>Expected</th><th>Vehicle ID</th><th>Reported</th><th>Label status</th><th>Reference frame</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</div>
+<details open><summary>How scoring works</summary>
+<p>Each vehicle can match once. Exact matches take priority. A partial needs at least 70% known characters, question marks in the missing positions and no conflicts. Digits in Arabic, Persian and Latin are equivalent. Spaces, dots and hyphens are ignored. Alternatives never earn extra credit.</p>
+<p>Default scoring includes submitted filenames with eligible dataset or visual references. Confirmed corrections in the reference override the original. Partial, disputed and unreadable labels stay on hold. A report with no detections must still list its filename with status “No detection”.</p>
+<p>Precision compares exact matches with nonblank readings. Recall compares them with eligible references. An incorrect reading can leave both a missing reference and an unmatched result. Video labels cover selected vehicles only. Extra readings may be real vehicles, so check them before treating them as false alarms.</p>
+<p>For custom workbooks, use File name and Latin digits in the reference, and File name and Model reading in the report. Use one row per vehicle, including the file extension. Preserve leading zeros as text. The download includes all outcomes regardless of screen filters.</p>
+</details>
+</main>
+<script src="workbooks.js"></script>
+<script src="compare.js"></script>
+</html>

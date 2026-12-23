@@ -1,0 +1,59 @@
+Platewise User Edition | Read-only access check
+Keep your working installation until Windows can open an approved replacement.
+
+Open the folder containing the affected EXE in Windows File Explorer. Type
+powershell in the address bar and press Enter. If company policy permits,
+paste the block below into that PowerShell window. It reads the file hash
+and checks recent Windows block events. It never starts the installer,
+changes policy or writes files. If PowerShell is restricted, give this to IT.
+
+----- Copy from the next line -----
+& {
+  $name = 'Platewise-User-Setup-v2.2.7-x64.exe'
+  $path = Join-Path (Get-Location) $name
+  $builds = @{
+    '19de78aaaa11db69716ba217a38b014449a90ba0e6e324f55d0b5a8f0d582055' = 'User Edition v2.2.7'
+    'ea2c3cde478c2ee5a1741582e35238601dcfbaa18788e9b068a4279b0b6668df' = 'User Edition v2.2.6'
+    '371edb779bf476596c9c9c50b8549520d1b7b07e67a8c665ef215c39147f2142' = 'User Edition v2.2.5'
+    '75c02ce4820086e89710d606025993b94df148fad11cd32d01cf58e1db5ca520' = 'User Edition v2.2.4'
+    '252d8696373b1ab9c93b3bc2a628c6911f29f31d187abb4bc6543963dee59654' = 'User Edition v2.2.3'
+    '508047f0edb88d2cf402aabec4428d0a42892e7168128c8ec956de85fd454883' = 'User Edition v2.2.2'
+    '87bef7f95a36849b1903b4c8191e708ac4ceda8fddc3b73c9ba210948f1ec28d' = 'User Edition v2.2.1'
+    '42468c6fffbbd029661ca559c703d1d2823c2d33533d9306cd99860842457c12' = 'User Edition v2.2.0'
+    'ce72bc51b9dc9f309c6927e92ef037c885b08dbfd9ffd34d920fdf3724d7bb29' = 'User Edition v2.1.1'
+    '69f70ca7cbdfb322e45956b7ac497650f04a78e77e5e815126b7ca24abfc9734' = 'Queue recovery and per-file Resume'
+    'a7334cd2e71d71a0ad7918858025d050092be3156d7008108e0dc312d2946cf0' = 'In-place User Edition upgrade'
+    '76ec7eb51d719e10d297f469dc659ea4b2012b2c1df9be9db2a4386d7bb00ee2' = 'Updated setup diagnostics'
+    '92ec1f97be267868d7916c06f55b4ef1e611f45756f2b69018fb9c03c27cadab' = 'Compact report update'
+    '7a5f08bba215e5f47143ffd0b091541e3aa929951ac2c0e1d4a8956236f36666' = 'Road object update'
+    'e934362cf72d8c83f03b03a783a98039ef65f76f886a14e8672fec65540c988b' = 'Earlier package'
+    'f55fa74483956b15b7bbe9d3e96ad6af27ca3c2e1ae15bc00fff4f169196aa13' = 'Earlier package'
+  }
+  try {
+    $digest = (Get-FileHash -LiteralPath $path -Algorithm SHA256 -ErrorAction Stop).Hash
+    Write-Output "SHA256 $digest"
+    if ($builds.ContainsKey($digest)) { Write-Output $builds[$digest] }
+    else { Write-Output 'Unrecognized file. Verify with IT before running.' }
+  } catch { Write-Output "File missing or unreadable. Check folder, exact filename and read access. $($_.CategoryInfo.Category)" }
+  foreach ($check in @(
+    @{LogName='Microsoft-Windows-AppLocker/EXE and DLL'; Id=8004}
+    @{LogName='Microsoft-Windows-CodeIntegrity/Operational'; Id=3077}
+  )) {
+    $check.StartTime = (Get-Date).AddDays(-2)
+    try {
+      $events = @(Get-WinEvent -FilterHashtable $check -ErrorAction Stop | Where-Object { $_.Message -like "*$name*" })
+      Write-Output "Matching block events $($check.Id) in the last 48 hours = $($events.Count)"
+      $events | Select-Object -First 3 TimeCreated, Id
+    } catch {
+      if ($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*') { Write-Output "No events $($check.Id) in the last 48 hours" }
+      else { Write-Output "Event log unavailable for $($check.Id). Ask IT to check." }
+    }
+  }
+}
+----- End copy -----
+
+A matching hash confirms a readable copy of a known build. It does not grant
+permission to execute it. Compare the hash to an independently trusted release
+record. A matching event near the failed launch is evidence for IT to inspect.
+No events cannot rule out endpoint protection, share permissions or other policy.
+Do not disable protection. Keep any company identifiers and private paths offline.

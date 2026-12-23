@@ -1,0 +1,70 @@
+{
+  "coverage": {
+    "total": 114,
+    "located": 113
+  },
+  "clean_before": {
+    "full": 112,
+    "wrong": 1
+  },
+  "clean_after": {
+    "full": 111,
+    "wrong": 1,
+    "partial": 1,
+    "partial70": 1
+  },
+  "small_before": {
+    "partial": 20,
+    "partial70": 12,
+    "wrong": 55,
+    "full": 36,
+    "abstain": 2
+  },
+  "small_after": {
+    "partial": 35,
+    "partial70": 26,
+    "wrong": 45,
+    "full": 32,
+    "abstain": 1
+  },
+  "dark_before": {
+    "full": 80,
+    "partial": 8,
+    "partial70": 2,
+    "wrong": 18,
+    "abstain": 7
+  },
+  "dark_after": {
+    "full": 80,
+    "partial": 15,
+    "partial70": 10,
+    "wrong": 13,
+    "abstain": 5
+  },
+  "blur_before": {
+    "full": 99,
+    "wrong": 13,
+    "partial": 1,
+    "partial70": 0
+  },
+  "blur_after": {
+    "full": 101,
+    "wrong": 7,
+    "partial": 5,
+    "partial70": 4
+  },
+  "obstruction_before": {
+    "partial": 54,
+    "partial70": 46,
+    "wrong": 48,
+    "full": 5,
+    "abstain": 6
+  },
+  "moving_obstruction": {
+    "full": 90,
+    "wrong": 6,
+    "partial": 15,
+    "partial70": 14,
+    "abstain": 2
+  }
+}

@@ -1,0 +1,34 @@
+condition,region,trials,full,partial,partial70,wrong,abstain
+low contrast,eg,152,113,13,10,14,12
+low contrast,ir,168,106,31,16,13,18
+low contrast,combined,320,219,44,26,27,30
+focus blur,eg,152,95,27,23,13,17
+focus blur,ir,168,93,43,26,14,18
+focus blur,combined,320,188,70,49,27,35
+low light and noise,eg,152,105,27,19,12,8
+low light and noise,ir,168,98,35,19,17,18
+low light and noise,combined,320,203,62,38,29,26
+shadow,eg,152,101,18,12,22,11
+shadow,ir,168,106,35,18,12,15
+shadow,combined,320,207,53,30,34,26
+compression,eg,152,93,27,16,14,18
+compression,ir,168,100,34,20,15,19
+compression,combined,320,193,61,36,29,37
+tiny,eg,152,0,0,0,7,145
+tiny,ir,168,25,39,19,11,93
+tiny,combined,320,25,39,19,18,238
+oblique,eg,152,92,23,20,23,14
+oblique,ir,168,96,34,16,21,17
+oblique,combined,320,188,57,36,44,31
+native,eg,152,112,15,12,11,14
+native,ir,836,571,152,110,55,58
+native,combined,988,683,167,122,66,72
+horizontal motion,eg,152,88,25,17,18,21
+horizontal motion,ir,168,81,39,26,9,39
+horizontal motion,combined,320,169,64,43,27,60
+diagonal motion,eg,152,84,32,17,13,23
+diagonal motion,ir,168,89,40,21,16,23
+diagonal motion,combined,320,173,72,38,29,46
+glare,eg,152,0,104,2,2,46
+glare,ir,168,0,110,24,9,49
+glare,combined,320,0,214,26,11,95

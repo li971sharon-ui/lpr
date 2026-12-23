@@ -1,0 +1,109 @@
+{
+  "data": {
+    "original": 318,
+    "total": 152
+  },
+  "baseline": {
+    "abstain": 50,
+    "wrong": 82,
+    "partial": 12,
+    "partial70": 1,
+    "full": 8
+  },
+  "native": {
+    "full": 100,
+    "wrong": 11,
+    "abstain": 15,
+    "partial": 26,
+    "partial70": 16
+  },
+  "real Low light": {
+    "full": 19,
+    "wrong": 1,
+    "partial": 4,
+    "partial70": 3
+  },
+  "simulated low contrast": {
+    "full": 104,
+    "wrong": 11,
+    "abstain": 6,
+    "partial": 31,
+    "partial70": 21
+  },
+  "simulated focus blur": {
+    "full": 84,
+    "wrong": 15,
+    "abstain": 21,
+    "partial": 32,
+    "partial70": 23
+  },
+  "simulated horizontal motion": {
+    "full": 48,
+    "wrong": 24,
+    "partial": 48,
+    "partial70": 37,
+    "abstain": 32
+  },
+  "simulated diagonal motion": {
+    "full": 59,
+    "wrong": 18,
+    "partial": 48,
+    "partial70": 34,
+    "abstain": 27
+  },
+  "simulated low light and noise": {
+    "full": 97,
+    "wrong": 16,
+    "partial": 31,
+    "partial70": 21,
+    "abstain": 8
+  },
+  "simulated shadow": {
+    "full": 98,
+    "wrong": 17,
+    "abstain": 7,
+    "partial": 30,
+    "partial70": 19
+  },
+  "simulated glare": {
+    "abstain": 147,
+    "wrong": 5
+  },
+  "simulated compression": {
+    "full": 88,
+    "wrong": 13,
+    "abstain": 16,
+    "partial": 35,
+    "partial70": 22
+  },
+  "simulated tiny": {
+    "abstain": 145,
+    "wrong": 7
+  },
+  "simulated oblique": {
+    "full": 99,
+    "wrong": 17,
+    "partial": 20,
+    "partial70": 16,
+    "abstain": 16
+  },
+  "real Small crop": {
+    "partial": 2,
+    "partial70": 2,
+    "full": 2
+  },
+  "real Clipped highlights": {
+    "abstain": 5,
+    "full": 7,
+    "partial": 1,
+    "partial70": 1
+  },
+  "real Clipped shadows": {
+    "partial": 1,
+    "partial70": 0,
+    "full": 1
+  },
+  "real Soft edges": {
+    "full": 1
+  }
+}

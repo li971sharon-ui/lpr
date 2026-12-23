@@ -1,0 +1,15 @@
+# Reuse a provisioned Linux amd64 runtime. Replace all Platewise runtime files.
+ARG RUNTIME=platewise-offline:2.2.6-local
+FROM ${RUNTIME}
+USER root
+RUN rm -rf /app/static /app/.venv/plate-models /app/*.py
+COPY cluster.py server.py safety.py retention.py report.py pipeline.py learning.py media.py decode_video.py watchlist.py vision.py recovery.py restoration.py tracks.py plate_layout.py scripts_ocr.py regional.py regional_data.py optics.py intensive.py *requirements.txt ./
+COPY static/ static/
+COPY models/*.onnx models/*.yml .venv/plate-models/
+COPY deploy/offline_check.py ./
+COPY deploy/VERSION /app/VERSION
+USER platewise
+LABEL org.opencontainers.image.version="2.2.6"
+RUN python -m pip check && python offline_check.py
+HEALTHCHECK --interval=30s --timeout=4s CMD python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8765/health',timeout=3)"
+CMD ["python","server.py"]

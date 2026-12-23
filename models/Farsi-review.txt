@@ -1,0 +1,12 @@
+Platewise Persian verification models, version 2.2.4. For evaluation.
+ir-review.onnx fine-tunes the existing Iranian spatial reader.
+ir-pair.onnx checks the digit 2, digit 3 and other shapes on seven local windows.
+Model inputs derive from the Hezar Persian license plate training split and 1,500
+Shenasa ICLP Part 1 images. No evaluation photographs are bundled in these models.
+https://huggingface.co/datasets/hezarai/persian-license-plate-v1
+https://github.com/shenasa-ai/iranian-car-license-plate/tree/ddb23186b947525d6780a53944210b05522b8440
+Source permissions for commercial use or redistribution have not been established.
+
+ir-crown.onnx checks higher-resolution digit windows.
+ir-ink.onnx checks normalized connected components.
+Both use the same development sources listed above.

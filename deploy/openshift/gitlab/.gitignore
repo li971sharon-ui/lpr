@@ -1,0 +1,13 @@
+*.secret
+*.key
+*.pem
+*.crt
+*.pfx
+*.tar
+*.tgz
+*.zip
+*.env
+.env*
+.kube/
+kubeconfig*
+rendered.yaml

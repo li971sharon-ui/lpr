@@ -1,0 +1,7 @@
+services:
+  identity:
+    command: ["--trusted-proxy-ip=127.0.0.1/32", "--allowed-group=${REVIEWER_GROUP:?Set the authorized group}", "--provider-ca-file=/run/secrets/adfs_ca", "--use-system-trust-store=true"]
+    secrets: [adfs_ca]
+secrets:
+  adfs_ca:
+    file: ./adfs-ca.crt

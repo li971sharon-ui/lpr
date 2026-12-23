@@ -1,0 +1,52 @@
+imageDigests:
+  app: sha256:81a70732238f049045d963da169d237efcf6b062920c30be31db2bd548a19847
+  gateway: sha256:fc9cbc100585871d18d4e451cca7021785c90a7006087427ae5ceb3e4efe6424
+  identity: sha256:01da265f8e371e6d3043b97829e171f3e4d53f9dc3817be15fb4fc29c92fe2a6
+registry: registry.example.invalid/security/platewise
+host: platewise.apps.example.invalid
+pullSecret: ""
+identity:
+  issuer: https://sso.example.invalid/adfs
+  clientID: platewise
+  credentials: platewise-oidc
+  emailDomain: example.invalid
+  adminEmails: ["admin@example.invalid"]
+  allowedGroup: Platewise-Reviewers
+  groupsClaim: groups
+  emailClaim: email
+  scope: openid profile email
+  caConfigMap: ""
+  # Include every issuer, JWKS, userinfo and token endpoint IP.
+  egressCIDRs: ["192.0.2.20/32"]
+  port: 443
+storage:
+  existingClaim: ""
+  size: 500Gi
+  className: ""
+maxUploadMiB: 512
+ingressNamespace: openshift-ingress
+web:
+  replicas: 2
+  autoscaling: true
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPU: 65
+worker:
+  replicas: 2
+  autoscaling: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPU: 55
+resources:
+  app:
+    requests: {cpu: 500m, memory: 2Gi, ephemeral-storage: 1Gi}
+    limits: {cpu: "2", memory: 6Gi, ephemeral-storage: 5Gi}
+  gateway:
+    requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 128Mi}
+    limits: {cpu: 500m, memory: 256Mi, ephemeral-storage: 512Mi}
+  identity:
+    requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 128Mi}
+    limits: {cpu: 500m, memory: 256Mi, ephemeral-storage: 512Mi}
+  worker:
+    requests: {cpu: "2", memory: 4Gi, ephemeral-storage: 1Gi}
+    limits: {cpu: "4", memory: 12Gi, ephemeral-storage: 3Gi}

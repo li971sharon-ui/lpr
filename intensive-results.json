@@ -1,0 +1,212 @@
+{
+  "eg": {
+    "native": {
+      "gates": {
+        "early_exit": 82
+      },
+      "before": {
+        "full": 110,
+        "wrong": 11,
+        "abstain": 14,
+        "partial": 17
+      },
+      "after": {
+        "full": 112,
+        "wrong": 11,
+        "abstain": 14,
+        "partial": 15
+      },
+      "changes": {
+        "full to full": 110,
+        "wrong to wrong": 11,
+        "abstain to abstain": 14,
+        "partial to full": 2,
+        "partial to partial": 15
+      },
+      "changed": {
+        "more_correct": 3,
+        "wrong_added": 0
+      }
+    },
+    "horizontal motion": {
+      "before": {
+        "full": 77,
+        "wrong": 18,
+        "abstain": 21,
+        "partial": 36
+      },
+      "after": {
+        "full": 88,
+        "wrong": 18,
+        "abstain": 21,
+        "partial": 25
+      },
+      "changes": {
+        "full to full": 77,
+        "wrong to wrong": 18,
+        "abstain to abstain": 21,
+        "partial to partial": 25,
+        "partial to full": 11
+      },
+      "gates": {
+        "early_exit": 8
+      },
+      "changed": {
+        "more_correct": 17,
+        "wrong_added": 0
+      }
+    },
+    "diagonal motion": {
+      "gates": {
+        "early_exit": 15
+      },
+      "before": {
+        "full": 81,
+        "wrong": 13,
+        "abstain": 23,
+        "partial": 35
+      },
+      "after": {
+        "full": 84,
+        "wrong": 13,
+        "abstain": 23,
+        "partial": 32
+      },
+      "changes": {
+        "full to full": 81,
+        "wrong to wrong": 13,
+        "abstain to abstain": 23,
+        "partial to partial": 32,
+        "partial to full": 3
+      },
+      "changed": {
+        "more_correct": 5,
+        "wrong_added": 0
+      }
+    },
+    "glare": {
+      "before": {
+        "partial": 104,
+        "abstain": 46,
+        "wrong": 2
+      },
+      "after": {
+        "partial": 104,
+        "abstain": 46,
+        "wrong": 2
+      },
+      "changes": {
+        "partial to partial": 104,
+        "abstain to abstain": 46,
+        "wrong to wrong": 2
+      }
+    }
+  },
+  "ir": {
+    "native": {
+      "gates": {
+        "early_exit": 478
+      },
+      "before": {
+        "full": 560,
+        "partial": 162,
+        "abstain": 58,
+        "wrong": 56
+      },
+      "after": {
+        "full": 571,
+        "partial": 152,
+        "abstain": 58,
+        "wrong": 55
+      },
+      "changes": {
+        "full to full": 560,
+        "partial to partial": 152,
+        "abstain to abstain": 58,
+        "wrong to wrong": 55,
+        "partial to full": 10,
+        "wrong to full": 1
+      },
+      "changed": {
+        "more_correct": 16,
+        "wrong_added": 0
+      }
+    },
+    "horizontal motion": {
+      "before": {
+        "full": 81,
+        "abstain": 39,
+        "partial": 39,
+        "wrong": 9
+      },
+      "after": {
+        "full": 81,
+        "abstain": 39,
+        "partial": 39,
+        "wrong": 9
+      },
+      "changes": {
+        "full to full": 81,
+        "abstain to abstain": 39,
+        "partial to partial": 39,
+        "wrong to wrong": 9
+      },
+      "gates": {
+        "early_exit": 22
+      },
+      "changed": {
+        "more_correct": 1,
+        "wrong_added": 0
+      }
+    },
+    "diagonal motion": {
+      "gates": {
+        "early_exit": 62
+      },
+      "before": {
+        "full": 88,
+        "partial": 41,
+        "wrong": 16,
+        "abstain": 23
+      },
+      "after": {
+        "full": 89,
+        "partial": 40,
+        "wrong": 16,
+        "abstain": 23
+      },
+      "changes": {
+        "full to full": 88,
+        "partial to partial": 40,
+        "wrong to wrong": 16,
+        "abstain to abstain": 23,
+        "partial to full": 1
+      },
+      "changed": {
+        "more_correct": 1,
+        "wrong_added": 0
+      }
+    },
+    "glare": {
+      "before": {
+        "partial": 110,
+        "wrong": 9,
+        "abstain": 49
+      },
+      "after": {
+        "partial": 110,
+        "wrong": 9,
+        "abstain": 49
+      },
+      "changes": {
+        "partial to partial": 110,
+        "wrong to wrong": 9,
+        "abstain to abstain": 49
+      },
+      "changed": {
+        "more_correct": 3,
+        "wrong_added": 0
+      }
+    }
+  }
+}

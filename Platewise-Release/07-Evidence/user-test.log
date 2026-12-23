@@ -1,0 +1,18 @@
+uid=10001(platewise) gid=10001(platewise) groups=10001(platewise)
+Verified package on glibc 2.36
+Preflight passed. Installation will test execution permissions, libraries and all models.
+Platewise models and sample detection passed.
+Installed. Start with "/tmp/test home/.local/opt/platewise/start.sh"
+Verified package on glibc 2.36
+Platewise models and sample detection passed.
+Open http://127.0.0.1:8765 on this workstation. Press Ctrl+C to stop.
+Platewise http://127.0.0.1:8765
+b'{"ready": true}'
+Stop Platewise first with Ctrl+C.
+Application removed. Data retained at /tmp/test home/.local/share/platewise
+Verified package on glibc 2.36
+Preflight passed. Installation will test execution permissions, libraries and all models.
+Platewise models and sample detection passed.
+Installed. Start with "/tmp/test home/.local/opt/platewise/start.sh"
+Application removed. Data retained at /tmp/test home/.local/share/platewise
+User lifecycle passed

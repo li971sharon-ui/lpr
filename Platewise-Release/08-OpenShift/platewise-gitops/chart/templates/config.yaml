@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "pw.name" . }}-config
+  labels:
+    {{- include "pw.labels" . | nindent 4 }}
+data:
+  Caddyfile: |
+    {
+        admin off
+        auto_https off
+        persist_config off
+        servers {
+            protocols h1 h2
+        }
+    }
+    https://:8443 {
+        tls /tls/tls.crt /tls/tls.key
+        header Strict-Transport-Security "max-age=31536000"
+        @foreign not host {{ .Values.host }}
+        respond @foreign 403
+        request_body {
+            max_size {{ mul .Values.maxUploadMiB 1048576 }}
+        }
+        reverse_proxy 127.0.0.1:4180 {
+            header_up -X-Forwarded-Email
+            header_up -X-Forwarded-User
+            header_up -X-Forwarded-Groups
+            header_up -X-Forwarded-Preferred-Username
+            header_up -X-Auth-Request-*
+            header_up -X-Platewise-User
+            header_up -Authorization
+            header_up -Forwarded
+            header_up X-Forwarded-Proto https
+            header_up X-Forwarded-Host {{ .Values.host }}
+            header_up X-Forwarded-For {remote_host}
+        }
+    }
+  check.py: |
+    import os, tempfile, fcntl, server, vision, cv2, scripts_ocr, regional
+    with tempfile.TemporaryFile(dir='/data') as f:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    for k in regional.DIGESTS:
+        regional.session(k)
+    for k in vision.DIGESTS:
+        vision._model(k)
+    scripts_ocr._model()
+    image=cv2.imread('static/car.jpg')
+    if image is None or not vision.detect(image,image):
+        raise RuntimeError('Sample detection failed')
+    print('Storage and model preflight passed')

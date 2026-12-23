@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>License plate recovery | Algorithm architecture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eeed;color:#132f3b;font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto}
+section{background:white;padding:5% 7%;margin:24px 0}header,footer{display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;font:bold 12px/1.6 monospace;letter-spacing:1px;color:#006b61;border-top:3px solid;padding-top:10px}
+footer{border-top:1px solid #bfcecc;margin-top:28px;color:#4c6369}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(36px,6vw,60px);margin:30px 0 12px}h2{font-size:34px;margin:27px 0 12px}h3{font-size:21px;margin:24px 0 7px}p{margin:8px 0 14px}.lead{font-size:19px;color:#405c65}a{color:#00665e;text-underline-offset:3px}
+.flow{background:#112e3a;color:white;padding:22px;margin:22px 0;text-align:center}.node{border:1px solid #73949e;padding:10px}.node b{display:block;color:#86e4cd}.arrow{color:#86e4cd;line-height:1.65}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#e5f5f0;border-left:4px solid #008373;padding:14px 18px;margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px;vertical-align:top;border-bottom:1px solid #ccd8d9;text-align:left}th{color:#006b61}td:first-child{font-weight:650;width:23%}code,pre{font: .94em/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;background:#f0f4f4;padding:14px;overflow-wrap:anywhere}li{margin:6px 0}ol,ul{padding-left:22px}
+@media(max-width:580px){.split{grid-template-columns:1fr}table{font-size:13px}td,th{padding:6px 3px}section{padding:5%}header,footer{font-size:10px}}
+@page{size:A4;margin:14mm 15mm}
+@media print{body{background:white;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{margin:0;padding:0;break-after:page}section:last-child{break-after:auto}table{font-size:9.5pt}h1{font-size:32pt}h2{font-size:23pt}h3{font-size:14pt;margin-top:15px}.lead{font-size:12pt}.flow{padding:14px;margin:12px 0}td,th{padding:6px}p{margin:6px 0 10px}footer{margin-top:16px}}
+</style></head><body><main>
+<section id="overview"><header><span>Algorithm architecture · v1.0</span><span>17 Dec 2026 / 01</span></header>
+<h1>License plate recovery</h1>
+<p class="lead">Read Arabic, Persian and European Latin-script plates from difficult still images and short video sequences. Return every defensible character, even when the full identifier is unreadable.</p>
+<div class="flow" role="group" aria-label="Processing flow from capture to recovery">
+<div class="node"><b>Original image or video</b>Keep native pixels · Measure exposure · Retry dark frames with gamma correction</div>
+<div class="arrow">↓</div>
+<div class="node"><b>01 &nbsp; Whole-plate extraction</b>YOLO26x-Pose → four corners → track association → perspective correction</div>
+<div class="arrow">↓ &nbsp; One plate per track · One to five source frames &nbsp; ↓</div>
+<div class="split"><div class="node"><b>02A &nbsp; Visible characters</b>YOLO26m on the original crop<br>Glyph boxes, classes and gaps</div>
+<div class="node"><b>02B &nbsp; Restored characters</b>MambaIRv2 Base ×2 → GP-LPR<br>Per-position scores and visibility</div></div>
+<div class="arrow">↓ &nbsp; Align by row, field and position &nbsp; ↓</div>
+<div class="node"><b>Evidence check</b>Fuse across frames · Reject contradictions · Preserve unknown positions</div>
+<div class="arrow">↓</div>
+<div class="node"><b>Full · Partial · Fragment · Unreadable</b>Original crop, enhanced view and character evidence</div>
+</div>
+<h3>Why these models</h3>
+<p>The <a href="https://arxiv.org/pdf/2604.22506#page=10">ICPR 2026 low-resolution benchmark</a> winner jointly trained restoration and OCR, then combined scores from five frames. Its three-model ensemble achieved 82.13% exact reads on 3,000 Brazilian and Mercosur tracks. The selected restoration and OCR families both appeared in the winning system.</p>
+<p>This design selects one pair from that system and adds an independent check on the original pixels. The benchmark used pre-cropped plates and scored whole strings. It leaves localization, partial recognition and transfer to the target scripts unproven.</p>
+<div class="note"><b>Primary decision criterion</b> &nbsp; Maximize correctly recovered positions at a fixed accepted-character precision. Start at 99% as a validation target. Report full reads separately.</div>
+<footer><span>Proposed design · Accuracy first</span><span><a href="#extraction">Extraction</a> / <a href="#reading">Recognition</a> / <a href="#validation">Validation</a></span></footer></section>
+<section id="extraction"><header><span>Part 1 · Whole-plate extraction</span><span>02</span></header>
+<h2>Recover the best available crop</h2>
+<p class="lead">Work from the native frame throughout. A small plate can lose distinguishing dots or edge characters during full-frame resizing.</p>
+<table><thead><tr><th>Stage</th><th>Selected algorithm and starting configuration</th></tr></thead><tbody>
+<tr><td>01 / Search</td><td>Run the original first. When median luminance is below 70 on an 8-bit scale, retry with normalized luminance raised to 0.75. Keep source coordinates unchanged. For distant traffic, also scan 1280 × 1280 tiles with 25% overlap. Merge duplicates by polygon IoU above 0.5, keeping the strongest complete crop.</td></tr>
+<tr><td>02 / Locate</td><td>Fine-tune <a href="https://docs.ultralytics.com/tasks/pose">YOLO26x-Pose</a> at 1280 input resolution. Replace the human pose output with four keypoints and visibility flags in clockwise order from top left. Predict plate-family classes including unknown. The four points support a projective transform even when the plate is trapezoidal.</td></tr>
+<tr><td>03 / Associate</td><td>For video use ByteTrack with a constant-velocity Kalman filter and two-pass IoU matching. Split on ambiguous crossings or incompatible layouts. Rank up to five distinct frames by visible plate area, local Laplacian variance and unclipped coverage. Retain complementary views of partially hidden fields.</td></tr>
+<tr><td>04 / Rectify</td><td>Validate corner order, visibility, convexity and image bounds. Keep a 10% padded source crop. Compute the four-point homography and warp directly from the original. Use the layout aspect ratio and save the inverse transform. For uncertain corners, run the glyph reader on the padded crop and suppress fixed-slot decoding.</td></tr>
+<tr><td>05 / Enhance</td><td>Keep an unfiltered rectified view. If the 95th–5th luminance percentile span is below 100, add a CLAHE view with clip limit 2 and 4 × 2 tiles. Process each row separately for restoration. Use a single 2× restoration pass trained on real blur, noise and downsampling. Never count alternate views as new frames.</td></tr>
+</tbody></table>
+<h3>Interface to the readers</h3>
+<pre>PlateObservation
+  source_id, frame_id, timestamp, track_id
+  box_xyxy, corners_xy[4], corner_visibility[4], inverse_homography
+  layout_candidates[], boundary_flags, row_regions[]
+  native_crop, rectified_crop, enhanced_crop, visibility_mask</pre>
+<p><b>Failure handling.</b> Emit <code>no_detection</code> if every search fails. If a border is missing, retain visible glyphs with their coordinates. A missing edge does not establish how many characters were lost.</p>
+<footer><span>All numeric settings are initial engineering choices</span><a href="#overview">Overview ↑</a></footer></section>
+<section id="reading"><header><span>Part 2 · Recognition and recovery</span><span>03</span></header>
+<h2>Decide one character at a time</h2>
+<h3>A / Locate visible glyphs</h3>
+<p>Fine-tune YOLO26m at 640 input size on plate crops, using one bounding box per glyph including its dots. Run on the unfiltered view. Group detections by row and field. Within each field, use monotonic dynamic programming to align box centers to expected slots. Minimize absolute horizontal error in slot-width units, allowing skipped slots and extra boxes at cost 0.6 each. Reject assignments farther than half a slot. Keep missing slots blank.</p>
+<h3>B / Restore and read the row</h3>
+<p>Use <a href="https://github.com/csguoh/MambaIR/releases">MambaIRv2 classicSR Base ×2</a> followed by a modified <a href="https://github.com/valfride/gplpr">GP-LPR</a> reader. Start each row at 32 × 160 pixels, preserving aspect ratio with padding, and restore to 64 × 320. Keep a direct high-resolution path for already sharp rows. Attach a class head and sigmoid visibility head to each position. Mask padding and unused slots. Train visibility from the original observation.</p>
+<h3>C / Decode by layout</h3>
+<p>A versioned layout record defines row boundaries, field order, allowed glyphs, slot centers and reading direction. Keep physical positions separate from logical Unicode order. Preserve <bdi>١٢٣</bdi>, <bdi>۱۲۳</bdi> and 123 in the raw result. Normalize digits only in a separate search key. Read bilingual rows independently. An inferred transliteration cannot confirm a hidden glyph.</p>
+<p>If the layout is uncertain, return spatially ordered runs from reader A with boundary flags. Do not assert fixed positions. For a known layout, pool logits across the verified track independently for each slot.</p>
+<pre>weight[t,i] = visibility[t,i] if visibility[t,i] ≥ 0.40 else 0
+score[i] = softmax(Σ weight[t,i] × logits[t,i] / Σ weight[t,i])</pre>
+<p>Zero total weight gives an unknown slot. Initially require top score ≥ 0.95, top-two margin ≥ 0.20 and matching evidence ≥ 0.60 from reader A in a visible frame. Any competing raw glyph above that support threshold forces abstention. Fit thresholds after calibration. Weighted averaging limits confidence inflation from similar frames.</p>
+<div class="note"><b>Recovery example · illustrative</b><br>Frame 1 &nbsp; <code>AB?12?4</code> &nbsp; + &nbsp; Frame 2 &nbsp; <code>A?C123?</code> &nbsp; → &nbsp; <b><code>ABC1234</code></b><br>If another reliable frame shows 8 at position six, return <code>ABC12?4</code>. Store both 3 and 8 for review.</div>
+<p><b>Trade-off.</b> Requiring raw support can suppress genuine restoration gains. Keep unsupported candidates available for review and measure how many validated characters this rule loses.</p>
+<footer><span>One vote per physical frame</span><a href="#overview">Overview ↑</a></footer></section>
+<section id="validation"><header><span>Training and release criteria</span><span>04</span></header>
+<h2>Prove recovery on real footage</h2>
+<h3>Training recipe</h3>
+<ol>
+<li><b>Collect and split.</b> Start with <a href="https://github.com/ahmedramadan96/EALPR">EALPR</a>, <a href="https://github.com/mut-deep/IR-LPR">IR-LPR</a> and <a href="https://github.com/ramajoballester/UC3M-LP">UC3M-LP</a>. Add local plate families, real camera sequences and paired sharp references. Label corners, glyph boxes, reading order, occlusion and truncation. Keep vehicles and tracks disjoint across splits. Reserve unseen cameras for final testing.</li>
+<li><b>Train localization and raw recognition.</b> Fine-tune the two detectors separately. Include hard negatives, cropped edges, directional blur, glare, compression and occlusion. Disable mirrored text augmentation. Test on predicted crops as well as ground-truth crops.</li>
+<li><b>Train restoration jointly with OCR.</b> Pretrain on sharp rows. Initialize a teacher from that checkpoint. Feed downsampled sharp references to the teacher and degraded rows to the student. Update teacher weights by exponential moving average with decay 0.999. Use aligned targets only for pixel losses.</li>
+</ol>
+<pre>Proposed initial loss = L1 reconstruction + visible-slot cross entropy
+  + 0.1 × VGG perceptual loss + 0.5 × KL(teacher || student)
+  + 0.5 × visibility binary cross entropy</pre>
+<p>Mask hidden positions out of recognition and distillation. Exclude fully occluded pixels from reconstruction. These weights are proposed starting values. The competition did not validate this exact configuration.</p>
+<h3>Acceptance tests</h3>
+<table><tr><th>Question</th><th>Paired experiment on the same tracks</th></tr>
+<tr><td>Did we find it?</td><td>Measure detection recall, false crops per frame, and the percentage of crops preserving every visible character. Count missed detections in end-to-end results.</td></tr>
+<tr><td>Did restoration help?</td><td>Compare original, rectified, CLAHE and joint restoration. Count newly correct positions and correct-to-wrong changes separately. Compare single-frame and five-frame results.</td></tr>
+<tr><td>Can we trust it?</td><td>Fit temperature scaling on held-out logits. Tune abstention at matched precision. Report exact reads, recovered positions, error-free partial reads with at least three characters, fragment edit distance and p95 latency by script and quality.</td></tr></table>
+<h3>Implementation boundary</h3>
+<p><a href="recovery.py">Reference Python</a> implements dark-frame correction, rectification, conditional CLAHE and known-layout fusion. <a href="test_recovery.py">Four synthetic tests</a> cover preprocessing and evidence decisions. Detection, tracking, slot alignment, learned restoration, model training, calibration and camera evaluation remain to be implemented. Plan for a CUDA training host and validate deployment hardware separately.</p>
+<footer><a href="plate-recovery-research.md">Research report</a><a href="#overview">Overview ↑</a></footer></section>
+</main></body></html>

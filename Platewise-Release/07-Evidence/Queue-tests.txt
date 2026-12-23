@@ -1,0 +1,3 @@
+72 tests passed on the development Mac. Local Chrome with an empty data folder, isolated loopback port and three test videos. A stopped review was resumed, approved and all three videos completed in one server session. Windows EXE contents inspected offline. Native Windows behavior requires confirmation.
+stop and resume restored approval
+VERIFIED [ 'done', 'done', 'done' ]

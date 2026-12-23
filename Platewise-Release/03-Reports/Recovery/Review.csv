@@ -1,0 +1,125 @@
+﻿Image,Annotation index,Reference or status,Old box match,New box match,Old eligible OCR,New eligible OCR,Old score,New score,Old miss audit
+il_plates_img-00063.jpg,0,1111311,True,True,1111311,1111311,1.0,1.0,
+il_plates_img-00063.jpg,1,1111211,True,True,1111211,1111211,1.0,1.0,
+il_plates_img-00063.jpg,2,1111111,True,True,1111111,1111111,0.999,1.0,
+il_plates_img-00063.jpg,3,1111011,True,True,1111?11,1111011,0.72,0.946,
+il_plates_img-00063.jpg,4,1111411,True,True,1111411,1111411,1.0,1.0,
+il_plates_img-00063.jpg,5,1111511,True,True,1111511,1111511,1.0,1.0,
+il_plates_img-00063.jpg,6,1111611,True,True,1111611,1111611,1.0,1.0,
+il_plates_img-00063.jpg,7,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00063.jpg,8,1111711,True,True,1111711,1111711,1.0,1.0,
+il_plates_img-00063.jpg,9,1111811,True,True,1111811,1111811,1.0,1.0,
+il_plates_img-00063.jpg,10,1111911,True,True,1111911,1111911,1.0,1.0,
+il_plates_img-00143.jpg,0,8866666,True,True,8866666,8866666,1.0,1.0,
+il_plates_img-00143.jpg,1,8666666,True,True,8666666,8666666,0.999,0.999,
+il_plates_img-00143.jpg,2,8888666,True,True,8888666,8888666,0.998,0.999,
+il_plates_img-00143.jpg,3,8888866,True,True,8888866,8888866,0.999,0.999,
+il_plates_img-00143.jpg,4,8886666,True,True,8886666,8886666,0.999,0.999,
+il_plates_img-00143.jpg,5,5513736,True,True,5513736,5513736,1.0,1.0,
+il_plates_img-00035.jpg,0,4733230,True,True,4733230,4733230,1.0,1.0,
+il_plates_img-00035.jpg,1,6731773,True,True,6731773,6731773,1.0,1.0,
+il_plates_img-00035.jpg,2,8608856,True,True,8608856,8608856,0.987,0.969,
+il_plates_img-00035.jpg,3,uncertain,True,True,??681??,??68???,0.729,0.832,
+il_plates_img-00135.jpg,0,9999966,True,True,9999966,9999966,0.998,0.998,
+il_plates_img-00135.jpg,1,9999966,False,True,_,9999966,0,0.938,Tight crop
+il_plates_img-00135.jpg,2,uncertain,False,True,_,_,0,0,Distant plate
+il_plates_img-00135.jpg,3,2502423,True,True,2502423,2502423,0.998,0.998,
+il_plates_img-00081.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00081.jpg,1,1111111,True,True,1111111,1111111,1.0,1.0,
+il_plates_img-00081.jpg,2,uncertain,True,True,9549168,9549168,0.996,0.996,
+il_plates_img-00081.jpg,3,uncertain,True,True,41?????,41?????,0.96,0.96,
+il_plates_img-00060.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00060.jpg,1,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00060.jpg,2,3966666,True,True,3966666,3966666,0.999,0.999,
+il_plates_img-00149.jpg,0,1234542,False,True,_,1234542,0,0.993,Two panels merged
+il_plates_img-00149.jpg,1,duplicate,True,False,,,,,
+il_plates_img-00149.jpg,2,1234542,False,True,_,1234542,0,0.977,Two panels merged
+il_plates_img-00127.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00127.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00127.jpg,2,3333233,True,True,3333233,3333233,1.0,1.0,
+il_plates_img-00042.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00042.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00042.jpg,2,6666666,True,True,6666666,6666666,0.999,0.999,
+il_plates_img-00095.jpg,0,2208573,True,True,2208573,2208573,0.999,0.999,
+il_plates_img-00095.jpg,1,3445837,True,True,3445837,3445837,0.999,0.999,
+il_plates_img-00095.jpg,2,3487137,True,True,3487137,3487137,0.999,0.999,
+il_plates_img-00066.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00066.jpg,1,2703072,True,True,2703072,2703072,0.999,0.999,
+il_plates_img-00106.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00106.jpg,1,2222270,True,True,2222270,2222270,1.0,1.0,
+il_plates_img-00073.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00073.jpg,1,1600000,True,True,1600000,1600000,0.998,0.998,
+il_plates_img-00058.jpg,0,3775775,True,True,3775775,3775775,0.999,0.999,
+il_plates_img-00058.jpg,1,uncertain,True,True,_,_,0,0,
+il_plates_img-00100.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00100.jpg,1,8888856,True,True,8888856,8888856,0.999,0.999,
+il_plates_img-00075.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00075.jpg,1,3333333,True,True,3333333,3333333,1.0,1.0,
+il_plates_img-00103.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00103.jpg,1,3444434,True,True,3444434,3444434,0.999,0.999,
+il_plates_img-00102.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00102.jpg,1,4445666,True,True,4445666,4445666,0.999,0.999,
+il_plates_img-00159.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00159.jpg,1,3154513,True,True,3154513,3154513,1.0,1.0,
+il_plates_img-00012.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00012.jpg,1,5666667,True,True,5666667,5666667,1.0,1.0,
+il_plates_img-00167.jpg,0,1234590,True,True,1234590,1234590,0.999,0.999,
+il_plates_img-00167.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00013.jpg,0,8888878,True,True,8888878,8888878,0.998,0.998,
+il_plates_img-00013.jpg,1,6860111,True,True,6860111,6860111,1.0,1.0,
+il_plates_img-00188.jpg,0,123456,True,True,123456,123456,0.994,0.994,
+il_plates_img-00188.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00162.jpg,0,6334525,True,True,6334525,6334525,0.999,0.999,
+il_plates_img-00162.jpg,1,uncertain,True,True,_,_,0,0,
+il_plates_img-00148.jpg,0,2118767,True,True,2118767,2118767,1.0,1.0,
+il_plates_img-00148.jpg,1,6225569,True,True,6225569,6225569,1.0,1.0,
+il_plates_img-00161.jpg,0,794458,True,True,794458,794458,0.999,0.999,
+il_plates_img-00161.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00175.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00175.jpg,1,2222222,True,True,2222222,2222222,0.999,0.999,
+il_plates_img-00015.jpg,0,9999908,True,True,9999908,9999908,0.997,0.997,
+il_plates_img-00015.jpg,1,uncertain,True,True,?51337?,?51337?,0.631,0.631,
+il_plates_img-00144.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00144.jpg,1,6666666,True,True,6666666,6666666,0.999,0.999,
+il_plates_img-00151.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00151.jpg,1,6324236,True,True,6324236,6324236,1.0,1.0,
+il_plates_img-00184.jpg,0,4772723,True,True,4772723,4772723,1.0,1.0,
+il_plates_img-00184.jpg,1,uncertain,True,True,45449??,45449??,0.993,0.993,
+il_plates_img-00190.jpg,0,12345678,True,True,12345678,12345678,0.999,0.999,
+il_plates_img-00190.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00185.jpg,0,6922258,False,False,6922258,6922258,0.999,0.999,Duplicate annotation
+il_plates_img-00185.jpg,1,duplicate,True,True,,,,,
+il_plates_img-00022.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00022.jpg,1,3455566,True,True,3455566,3455566,0.998,0.997,
+il_plates_img-00142.jpg,0,9999966,True,True,9999966,9999966,0.999,0.999,
+il_plates_img-00142.jpg,1,9999966,True,True,9999966,9999966,0.998,0.998,
+il_plates_img-00180.jpg,0,9946616,True,True,9946616,9946616,1.0,1.0,
+il_plates_img-00180.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00157.jpg,0,9661262,True,True,9661262,9661262,0.999,0.999,
+il_plates_img-00157.jpg,1,2834163,True,True,2834163,2834163,0.999,0.999,
+il_plates_img-00037.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00037.jpg,1,7666662,True,True,7666662,7666662,0.998,0.998,
+il_plates_img-00009.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00009.jpg,1,2666660,True,True,2666660,2666660,0.999,0.999,
+il_plates_img-00169.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00169.jpg,1,6634223,True,True,6634223,6634223,0.977,0.977,
+il_plates_img-00141.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00141.jpg,1,3000070,True,True,3000070,3000070,1.0,1.0,
+il_plates_img-00183.jpg,0,01234589,True,True,01234589,01234589,0.998,0.998,
+il_plates_img-00183.jpg,1,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00052.jpg,0,8888866,True,True,8888866,8888866,0.999,0.999,
+il_plates_img-00052.jpg,1,4777768,True,True,4777768,4777768,0.999,0.999,
+il_plates_img-00079.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00079.jpg,1,10529מ,True,True,1052911,1052911,0.624,0.624,
+il_plates_img-00045.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00045.jpg,1,3703737,True,True,3703737,3703737,1.0,1.0,
+il_plates_img-00041.jpg,0,frame or other detail,False,False,,,,,Frame or secondary detail
+il_plates_img-00041.jpg,1,7007070,True,True,7007070,7007070,1.0,1.0,
+il_plates_img-00054.jpg,0,5555555,True,True,5555555,5555555,1.0,1.0,
+il_plates_img-00054.jpg,1,uncertain,True,True,25????,25????,0.944,0.944,
+il_plates_img-00068.jpg,0,6866866,True,True,6866866,6866866,1.0,1.0,
+il_plates_img-00068.jpg,1,6958270,True,True,6958270,6958270,1.0,1.0,
+il_plates_img-00122.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00122.jpg,1,5555555,True,True,5555555,5555555,1.0,1.0,
+il_plates_img-00057.jpg,0,duplicate,False,False,,,,,Duplicate annotation
+il_plates_img-00057.jpg,1,1000067,True,True,1000067,1000067,1.0,1.0,

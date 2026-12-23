@@ -1,0 +1,8 @@
+{
+  "classes": 26,
+  "examples": 130,
+  "tested": 131,
+  "top1": 121,
+  "top3": 126,
+  "invalid": 1
+}

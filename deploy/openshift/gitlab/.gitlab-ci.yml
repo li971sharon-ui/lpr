@@ -1,0 +1,15 @@
+stages: [validate, verify]
+default:
+  tags: [platewise-offline]
+validate:
+  stage: validate
+  script:
+    - bash -n ci/publish.sh
+    - bash ci/verify.sh validate
+verify_jfrog:
+  stage: verify
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+      exists: [chart/images.yaml]
+  script:
+    - bash ci/verify.sh registry

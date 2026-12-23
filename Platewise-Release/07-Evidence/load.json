@@ -1,0 +1,11 @@
+{
+  "images": 100,
+  "image_seconds": 14.01,
+  "video_seconds": 131.05,
+  "fps": 5,
+  "duration": 300,
+  "scanned": 1500,
+  "tracks": 30,
+  "bytes_on_disk": 200733959,
+  "clip_bytes": 6642383
+}

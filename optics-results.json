@@ -1,0 +1,207 @@
+{
+  "eg": {
+    "native": {
+      "before": {
+        "full": 100,
+        "wrong": 11,
+        "abstain": 15,
+        "partial": 26
+      },
+      "after": {
+        "full": 110,
+        "wrong": 11,
+        "abstain": 14,
+        "partial": 17
+      },
+      "changes": {
+        "full to full": 99,
+        "wrong to wrong": 9,
+        "abstain to abstain": 11,
+        "partial to abstain": 3,
+        "partial to partial": 12,
+        "abstain to partial": 3,
+        "partial to wrong": 2,
+        "partial to full": 9,
+        "abstain to full": 1,
+        "full to partial": 1,
+        "wrong to full": 1,
+        "wrong to partial": 1
+      }
+    },
+    "horizontal motion": {
+      "before": {
+        "full": 48,
+        "wrong": 24,
+        "partial": 48,
+        "abstain": 32
+      },
+      "after": {
+        "full": 77,
+        "wrong": 18,
+        "abstain": 21,
+        "partial": 36
+      },
+      "changes": {
+        "full to full": 45,
+        "wrong to wrong": 15,
+        "partial to full": 29,
+        "abstain to wrong": 2,
+        "abstain to abstain": 19,
+        "wrong to partial": 8,
+        "partial to partial": 18,
+        "abstain to partial": 8,
+        "abstain to full": 3,
+        "full to partial": 2,
+        "partial to abstain": 1,
+        "full to wrong": 1,
+        "wrong to abstain": 1
+      }
+    },
+    "diagonal motion": {
+      "before": {
+        "full": 59,
+        "wrong": 18,
+        "partial": 48,
+        "abstain": 27
+      },
+      "after": {
+        "full": 81,
+        "wrong": 13,
+        "abstain": 23,
+        "partial": 35
+      },
+      "changes": {
+        "full to full": 54,
+        "wrong to wrong": 11,
+        "partial to full": 23,
+        "abstain to abstain": 18,
+        "partial to abstain": 4,
+        "abstain to full": 4,
+        "partial to partial": 21,
+        "wrong to partial": 6,
+        "full to partial": 4,
+        "wrong to abstain": 1,
+        "abstain to partial": 4,
+        "abstain to wrong": 1,
+        "full to wrong": 1
+      }
+    },
+    "glare": {
+      "before": {
+        "abstain": 147,
+        "wrong": 5
+      },
+      "after": {
+        "partial": 104,
+        "abstain": 46,
+        "wrong": 2
+      },
+      "changes": {
+        "abstain to partial": 100,
+        "abstain to abstain": 45,
+        "wrong to partial": 4,
+        "wrong to abstain": 1,
+        "abstain to wrong": 2
+      }
+    }
+  },
+  "ir": {
+    "native": {
+      "before": {
+        "full": 551,
+        "partial": 169,
+        "abstain": 57,
+        "wrong": 59
+      },
+      "after": {
+        "full": 560,
+        "partial": 162,
+        "abstain": 58,
+        "wrong": 56
+      },
+      "changes": {
+        "full to full": 543,
+        "partial to partial": 152,
+        "abstain to abstain": 57,
+        "partial to full": 17,
+        "wrong to wrong": 56,
+        "full to partial": 8,
+        "wrong to partial": 2,
+        "wrong to abstain": 1
+      }
+    },
+    "horizontal motion": {
+      "before": {
+        "partial": 63,
+        "full": 56,
+        "abstain": 37,
+        "wrong": 12
+      },
+      "after": {
+        "full": 81,
+        "abstain": 39,
+        "partial": 39,
+        "wrong": 9
+      },
+      "changes": {
+        "partial to full": 26,
+        "full to full": 55,
+        "abstain to abstain": 37,
+        "partial to partial": 36,
+        "wrong to wrong": 9,
+        "full to partial": 1,
+        "wrong to partial": 2,
+        "partial to abstain": 1,
+        "wrong to abstain": 1
+      }
+    },
+    "diagonal motion": {
+      "before": {
+        "full": 82,
+        "partial": 46,
+        "wrong": 18,
+        "abstain": 22
+      },
+      "after": {
+        "full": 88,
+        "partial": 41,
+        "wrong": 16,
+        "abstain": 23
+      },
+      "changes": {
+        "full to full": 79,
+        "partial to partial": 35,
+        "wrong to wrong": 15,
+        "wrong to partial": 3,
+        "abstain to abstain": 22,
+        "full to partial": 3,
+        "partial to full": 9,
+        "partial to wrong": 1,
+        "partial to abstain": 1
+      }
+    },
+    "glare": {
+      "before": {
+        "partial": 107,
+        "wrong": 12,
+        "abstain": 49
+      },
+      "after": {
+        "partial": 110,
+        "wrong": 9,
+        "abstain": 49
+      },
+      "changes": {
+        "partial to partial": 105,
+        "wrong to wrong": 7,
+        "wrong to abstain": 3,
+        "abstain to abstain": 45,
+        "abstain to partial": 3,
+        "partial to wrong": 1,
+        "wrong to partial": 2,
+        "partial to abstain": 1,
+        "abstain to wrong": 1
+      }
+    }
+  }
+}
