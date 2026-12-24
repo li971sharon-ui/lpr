@@ -34,12 +34,22 @@ except HTTPError as exc:assert exc.code==403
 else:raise AssertionError('Foreign origin allowed')
 print('Direct workstation launch and cross-origin rejection passed')
 PY
+entry="$HOME/.local/share/applications/platewise.desktop"
+grep -qxF "Exec=\"$app/start.sh\" --open" "$entry"
+[[ -s $app/static/platewise.png ]]
+if (cd /kit && ./install.sh); then echo 'Busy update should fail'; exit 1; fi
+[[ -x $app/start.sh ]]
 if ./uninstall.sh; then echo 'Busy removal should fail'; exit 1; fi
 kill -TERM "$pid"
 wait "$pid" || [[ $? == 143 ]]
 echo retained > "$data/example"
+echo stale > "$app/stale"
+(cd /kit && ./install.sh)
+[[ ! -e $app/stale && -x $app/start.sh && $(cat "$data/example") == retained ]]
+[[ -z $(find "$HOME/.local/opt" -mindepth 1 -maxdepth 1 ! -name platewise) ]]
+cd "$app"
 ./uninstall.sh
-[[ ! -e $app && $(cat "$data/example") == retained ]]
+[[ ! -e $entry && ! -e $app && $(cat "$data/example") == retained ]]
 cd /kit
 ./install.sh
 [[ $(cat "$data/example") == retained ]]

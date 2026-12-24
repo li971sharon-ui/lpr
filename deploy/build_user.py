@@ -1,6 +1,6 @@
 """Build an offline user archive from a staged standalone runtime and Linux libraries."""
 from pathlib import Path
-import hashlib,tarfile
+import hashlib,sys,tarfile
 stage=Path('.bench')
 runtime=next((stage/'user-python').glob('cpython-3.12.*-linux-x86_64-gnu'))
 libs=stage/'user-libs'
@@ -25,7 +25,14 @@ with tarfile.open(kit/'runtime.tar.gz','w:gz',compresslevel=3) as out:
         out.add(name+'.py',filter=clean)
     for f in ['compare.html','compare.js','workbooks.js','app.js','index.html','training.js','style.css','print.js','car.jpg','platewise.ico']:
         out.add('static/'+f,filter=clean)
-    out.add('deploy/offline_check.py','offline_check.py',filter=clean)
+    for name in ['offline_check.py','open_local.py']:
+        out.add('deploy/'+name,name,filter=clean)
+    # Linux menus need PNG. Reuse Pillow from the staged libraries.
+    sys.path.insert(0,str(libs/'site-packages'))
+    from PIL import Image
+    icon=stage/'platewise.png'
+    Image.open('static/platewise.ico').convert('RGBA').save(icon)
+    out.add(icon,'static/platewise.png',filter=clean)
 import shutil
 for item in Path('deploy/linux-user').glob('*.sh'):
     shutil.copy(item,kit/item.name)

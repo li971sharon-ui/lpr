@@ -9,4 +9,6 @@ exec 9<"$app/start.sh"
 flock -xn 9 || { echo 'Stop Platewise first with Ctrl+C.'; exit 1; }
 cd "$HOME"
 rm -rf -- "$app"
+entry="${XDG_DATA_HOME:-$HOME/.local/share}/applications/platewise.desktop"
+if [[ -f $entry ]] && grep -qx 'X-Platewise-Managed=true' "$entry"; then rm -f -- "$entry"; fi
 echo "Application removed. Data retained at $HOME/.local/share/platewise"

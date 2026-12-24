@@ -17,5 +17,23 @@ export PLATEWISE_DATA="$HOME/.local/share/platewise"
 mkdir -p "$PLATEWISE_DATA"
 chmod 700 "$PLATEWISE_DATA"
 export TMPDIR="$PLATEWISE_DATA"
+if [[ ${1:-} == --open ]]; then
+  # The browser must not inherit our libraries or the lock used by setup.
+  browser(){ setsid env -u LD_LIBRARY_PATH "$py" open_local.py 9<&- >/dev/null 2>&1; }
+  if "$py" - <<'PY'
+from urllib.request import build_opener, ProxyHandler
+try: ok=build_opener(ProxyHandler({})).open('http://127.0.0.1:8765/health',timeout=2).status==200
+except OSError: ok=False
+raise SystemExit(not ok)
+PY
+  then browser; exit 0; fi
+  browser &
+  echo 'Keep this window open. Press Ctrl+C to stop Platewise.'
+  trap : INT
+  rc=0
+  "$py" server.py || rc=$?
+  if [[ $rc != 0 && $rc != 130 ]]; then read -rp 'Platewise stopped unexpectedly. Press Enter to close.' || true; fi
+  exit "$rc"
+fi
 echo 'Open http://127.0.0.1:8765 on this workstation. Press Ctrl+C to stop.'
 exec "$py" server.py
